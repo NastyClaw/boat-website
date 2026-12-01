@@ -575,81 +575,100 @@ h3,
   color: var(--ink);
 }
 
-/* Keyframe Rotating Word Pill in BOAT Emerald-Mint */
+/* Apple-Smooth Auto-Sizing Kinetic Word Pill in BOAT Emerald-Mint */
 .keyframe-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-grid;
+  place-items: center;
   position: relative;
   background: var(--emerald-300);
   color: var(--navy-950);
-  border-radius: 18px;
-  padding: 4px 22px 8px;
-  min-height: 1.2em;
+  border-radius: 0.3em;
+  padding: 0.06em 0.38em 0.14em;
+  max-width: calc(100vw - 32px);
   overflow: hidden;
   vertical-align: middle;
-  cursor: pointer;
-  border: 1.5px solid rgba(4, 120, 87, 0.22);
-  box-shadow: 0 6px 18px -6px rgba(16, 185, 129, 0.38);
-  transition:
-    width 320ms var(--ease-out),
-    background-color 180ms var(--ease-out),
-    transform 140ms var(--ease-out);
+  border: 1.5px solid rgba(4, 120, 87, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 8px 22px -8px rgba(16, 185, 129, 0.36);
+  transition: width 540ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: width;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .keyframe-pill:hover {
-    background: var(--emerald-400);
-  }
+.keyframe-sizer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
 }
 
-.keyframe-pill:active {
-  transform: scale(0.97);
+.keyframe-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 1.16em;
+  position: relative;
+  overflow: hidden;
 }
 
 .keyframe-word {
+  grid-area: 1 / 1;
   display: inline-block;
   white-space: nowrap;
-  will-change: transform, opacity;
+  line-height: 1.12;
+  will-change: transform, opacity, filter;
 }
 
 .keyframe-word.is-entering {
-  animation: keyframeSlideIn 360ms var(--ease-out) both;
+  animation: appleWordIn 520ms cubic-bezier(0.16, 1, 0.3, 1) 55ms both;
 }
 
 .keyframe-word.is-leaving {
-  position: absolute;
-  left: 50%;
-  top: 4px;
-  transform: translateX(-50%);
-  animation: keyframeSlideOut 280ms var(--ease-out) both;
+  animation: appleWordOut 320ms cubic-bezier(0.4, 0, 0.85, 1) both;
   pointer-events: none;
 }
 
-@keyframes keyframeSlideIn {
+@keyframes appleWordIn {
   0% {
     opacity: 0;
-    transform: translateY(68%) scale(0.96);
-    filter: blur(2px);
+    transform: translate3d(0, 62%, 0) scale(0.965);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
     filter: blur(0);
   }
 }
 
-@keyframes keyframeSlideOut {
+@keyframes appleWordOut {
   0% {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
     filter: blur(0);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -72%) scale(0.96);
-    filter: blur(2px);
+    transform: translate3d(0, -58%, 0) scale(0.965);
+    filter: blur(4px);
   }
+}
+
+@keyframes appleWordFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes appleWordFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 
 .hero-sub {
@@ -2338,6 +2357,15 @@ h3,
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .keyframe-pill {
+    transition: width 260ms ease !important;
+  }
+  .keyframe-word.is-entering {
+    animation: appleWordFadeIn 280ms ease both !important;
+  }
+  .keyframe-word.is-leaving {
+    animation: appleWordFadeOut 200ms ease both !important;
   }
 }
 

@@ -161,94 +161,118 @@
   }
 
   /* =========================================================
-     3. Hero Keyframe Word Pill Rotator
+     3. Hero Auto-Sizing Kinetic Word Pill (Apple-Smooth Motion)
      ========================================================= */
   const wordPill = document.getElementById('hero-word-pill');
-  const wordText = document.getElementById('hero-word-text');
+  const wordSizer = document.getElementById('hero-word-sizer');
+  const wordStage = document.getElementById('hero-word-stage');
   const HERO_WORDS = [
+    'operations',
     'SACCO',
     'school',
-    'clinic & pharmacy',
+    'pharmacy',
     'hotel & lodge',
     'retail shop',
     'microfinance',
+    'clinic',
     'factory',
     'VSLA group',
     'accounting firm',
-    'operations',
   ];
 
-  if (wordPill && wordText) {
+  if (wordPill && wordSizer && wordStage) {
     let wordIdx = 0;
     let wordTimer = null;
-
-    const ruler = document.createElement('span');
-    ruler.setAttribute('aria-hidden', 'true');
-    ruler.style.cssText =
-      'position:fixed;top:-9999px;left:-9999px;visibility:hidden;white-space:nowrap;pointer-events:none;';
-    document.body.appendChild(ruler);
+    let heroInView = true;
 
     const measurePillWidth = (text) => {
+      wordSizer.textContent = text;
+      const textWidth = wordSizer.getBoundingClientRect().width;
       const cs = window.getComputedStyle(wordPill);
-      ruler.style.font = cs.font;
-      ruler.style.letterSpacing = cs.letterSpacing;
-      ruler.textContent = text;
-      const padX = parseFloat(cs.paddingLeft || '22') + parseFloat(cs.paddingRight || '22') + 6;
-      return Math.ceil(ruler.getBoundingClientRect().width + padX);
+      const chromeX =
+        parseFloat(cs.paddingLeft || '0') +
+        parseFloat(cs.paddingRight || '0') +
+        parseFloat(cs.borderLeftWidth || '0') +
+        parseFloat(cs.borderRightWidth || '0');
+      const maxAllowed = Math.max(120, window.innerWidth - 32);
+      return Math.min(maxAllowed, Math.ceil(textWidth + chromeX + 2));
     };
 
-    const syncCurrentWidth = () => {
-      const active = wordPill.querySelector('.keyframe-word:not(.is-leaving)');
-      if (active) wordPill.style.width = `${measurePillWidth(active.textContent || 'SACCO')}px`;
+    const syncCurrentWidth = ({ instant = false } = {}) => {
+      const currentText = HERO_WORDS[wordIdx] || 'operations';
+      if (instant) {
+        const prevTransition = wordPill.style.transition;
+        wordPill.style.transition = 'none';
+        wordPill.style.width = `${measurePillWidth(currentText)}px`;
+        void wordPill.offsetWidth;
+        wordPill.style.transition = prevTransition;
+      } else {
+        wordPill.style.width = `${measurePillWidth(currentText)}px`;
+      }
     };
 
+    syncCurrentWidth({ instant: true });
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncCurrentWidth);
-    } else {
-      syncCurrentWidth();
+      document.fonts.ready.then(() => syncCurrentWidth({ instant: true }));
     }
-    window.addEventListener('resize', syncCurrentWidth);
+    window.addEventListener('resize', () => syncCurrentWidth({ instant: true }));
 
     const stepHeroWord = () => {
+      if (document.hidden || !heroInView) return;
+
       wordIdx = (wordIdx + 1) % HERO_WORDS.length;
       const nextWord = HERO_WORDS[wordIdx];
-      const currentEl = wordPill.querySelector('.keyframe-word:not(.is-leaving)');
 
-      if (prefersReducedMotion() || !currentEl) {
-        if (currentEl) currentEl.textContent = nextWord;
-        syncCurrentWidth();
-        return;
+      // Prune any already-leaving spans to prevent DOM accumulation
+      wordStage.querySelectorAll('.keyframe-word.is-leaving').forEach((el) => el.remove());
+
+      const currentEl = wordStage.querySelector('.keyframe-word');
+      const nextWidth = measurePillWidth(nextWord);
+      wordPill.style.width = `${nextWidth}px`;
+
+      if (currentEl) {
+        currentEl.classList.remove('is-current', 'is-entering');
+        currentEl.classList.add('is-leaving');
+        setTimeout(() => currentEl.remove(), prefersReducedMotion() ? 220 : 340);
       }
-
-      wordPill.style.width = `${measurePillWidth(nextWord)}px`;
-      currentEl.classList.remove('is-entering');
-      currentEl.classList.add('is-leaving');
 
       const incoming = document.createElement('span');
-      incoming.className = 'keyframe-word is-entering';
+      incoming.className = 'keyframe-word is-current is-entering';
       incoming.textContent = nextWord;
-      wordPill.appendChild(incoming);
-
-      setTimeout(() => {
-        currentEl.remove();
-      }, 290);
+      wordStage.appendChild(incoming);
     };
 
-    const startWordLoop = () => {
-      clearInterval(wordTimer);
-      if (!prefersReducedMotion()) {
-        wordTimer = setInterval(() => {
-          if (!document.hidden) stepHeroWord();
-        }, 2500);
+    const scheduleNext = () => {
+      clearTimeout(wordTimer);
+      const dwell = prefersReducedMotion() ? 2700 : 2400;
+      wordTimer = setTimeout(() => {
+        stepHeroWord();
+        scheduleNext();
+      }, dwell);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const heroObs = new IntersectionObserver(
+        (entries) => {
+          heroInView = entries.some((e) => e.isIntersecting);
+          if (heroInView && !document.hidden) scheduleNext();
+          else clearTimeout(wordTimer);
+        },
+        { threshold: 0.1 }
+      );
+      heroObs.observe(wordPill);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearTimeout(wordTimer);
+      } else if (heroInView) {
+        syncCurrentWidth({ instant: true });
+        scheduleNext();
       }
-    };
-
-    wordPill.addEventListener('click', () => {
-      stepHeroWord();
-      startWordLoop();
     });
 
-    startWordLoop();
+    scheduleNext();
   }
 
   /* =========================================================
