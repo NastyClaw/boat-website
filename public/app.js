@@ -8,6 +8,100 @@
     String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
   /* =========================================================
+     Apple Design Engineering Physics & Input Modality Helpers
+     ========================================================= */
+  let lastInputWasKeyboard = false;
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) {
+        lastInputWasKeyboard = true;
+      }
+    },
+    true
+  );
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      lastInputWasKeyboard = false;
+    },
+    true
+  );
+
+  // Apple UIScrollView deceleration projection (px/s -> projected px offset)
+  function project(velocity, deceleration = 0.998) {
+    return ((velocity / 1000) * deceleration) / (1 - deceleration);
+  }
+
+  // Apple asymptotic rubber-band curve past a boundary
+  function rubberband(overshoot, dim, coeff = 0.55) {
+    const x = Math.abs(overshoot);
+    if (!x || !dim) return 0;
+    const damped = (1 - 1 / ((x * coeff) / dim + 1)) * dim;
+    return overshoot < 0 ? -damped : damped;
+  }
+
+  // Interruptible damped spring with velocity handoff (stiffness = (2π / response)²)
+  function animateSpring({
+    from,
+    to,
+    velocity = 0,
+    damping = 1.0,
+    response = 0.35,
+    precision = 0.25,
+    onUpdate,
+    onComplete,
+  }) {
+    const omega = (2 * Math.PI) / Math.max(0.05, response);
+    const stiffness = omega * omega;
+    const c = 2 * damping * omega;
+
+    let value = from;
+    let vel = velocity;
+    let lastTime = performance.now();
+    let rafId = 0;
+    let stopped = false;
+
+    function tick(now) {
+      if (stopped) return;
+      const dt = Math.min(0.032, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const force = -stiffness * (value - to) - c * vel;
+      vel += force * dt;
+      value += vel * dt;
+
+      if (Math.abs(to - value) <= precision && Math.abs(vel) <= precision * 8) {
+        value = to;
+        vel = 0;
+        onUpdate(value);
+        stopped = true;
+        if (onComplete) onComplete();
+        return;
+      }
+
+      onUpdate(value);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    onUpdate(value);
+    rafId = requestAnimationFrame(tick);
+
+    return {
+      cancel() {
+        stopped = true;
+        if (rafId) cancelAnimationFrame(rafId);
+      },
+      getValue() {
+        return value;
+      },
+      getVelocity() {
+        return vel;
+      },
+    };
+  }
+
+  /* =========================================================
      0. Lightweight Conversion & Module-Interest Analytics Hook
         (Brief Section 7: industry visits, module interest, demo path)
      ========================================================= */
@@ -84,7 +178,8 @@
   }
 
   /* =========================================================
-     2. Sticky Header, Reading Progress Bar & Mobile Drawer
+     2. Sticky Header, Reading Progress Bar & Fluid Mobile Drawer
+        (Interruptible Spring + 1:1 Pointer Drag-to-Dismiss)
      ========================================================= */
   const siteHeader = document.getElementById('site-header');
   const readingBar = document.getElementById('reading-bar');
@@ -113,55 +208,187 @@
   const menuBtn = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
   const menuIconPath = document.getElementById('menu-icon-path');
-  let drawerTimer = null;
-
-  function setDrawerOpen(open) {
-    if (!menuBtn || !drawer) return;
-    clearTimeout(drawerTimer);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    if (menuIconPath) {
-      menuIconPath.setAttribute('d', open ? 'M5 5L15 15M15 5L5 15' : 'M3 6H17M3 10H17M3 14H17');
-    }
-    if (open) {
-      drawer.hidden = false;
-      requestAnimationFrame(() => {
-        drawer.dataset.open = 'true';
-      });
-    } else {
-      drawer.dataset.open = 'false';
-      drawerTimer = setTimeout(() => {
-        drawer.hidden = true;
-      }, 220);
-    }
-  }
 
   if (menuBtn && drawer) {
+    let drawerSpring = null;
+    let drawerY = -48;
+    let drawerOpen = false;
+    let dragState = null;
+    let suppressClickUntil = 0;
+
+    const getDrawerTravel = () => Math.max(200, Math.min(440, drawer.offsetHeight || 320));
+
+    const applyDrawerPose = (y, fadeRange = 48) => {
+      drawerY = y;
+      const clampedClosed = Math.min(0, y);
+      const progress = Math.max(0, Math.min(1, 1 + clampedClosed / Math.max(1, fadeRange)));
+      drawer.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+      drawer.style.opacity = progress.toFixed(3);
+    };
+
+    function setDrawerOpen(open, { velocity = 0, immediate = false, fromDrag = false } = {}) {
+      const wasHidden = drawer.hidden;
+      const prevVel = drawerSpring ? drawerSpring.getVelocity() : 0;
+      const liveY = drawerSpring ? drawerSpring.getValue() : drawerY;
+      if (drawerSpring) {
+        drawerSpring.cancel();
+        drawerSpring = null;
+      }
+
+      drawerOpen = open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (menuIconPath) {
+        menuIconPath.setAttribute('d', open ? 'M5 5L15 15M15 5L5 15' : 'M3 6H17M3 10H17M3 14H17');
+      }
+
+      if (open && wasHidden) {
+        drawer.hidden = false;
+      }
+      drawer.dataset.open = String(open);
+
+      const travel = getDrawerTravel();
+      const sheetDrop = 48;
+      const fadeRange = fromDrag ? travel : sheetDrop;
+      const targetY = open ? 0 : -(fromDrag ? travel : sheetDrop);
+
+      if (immediate || prefersReducedMotion()) {
+        applyDrawerPose(open ? 0 : -sheetDrop, sheetDrop);
+        drawer.style.opacity = open ? '1' : '0';
+        if (!open) drawer.hidden = true;
+        return;
+      }
+
+      const fromY = open && wasHidden ? -sheetDrop : liveY;
+      const handoffVel = fromDrag ? velocity : prevVel;
+
+      drawerSpring = animateSpring({
+        from: fromY,
+        to: targetY,
+        velocity: handoffVel,
+        damping: fromDrag && Math.abs(handoffVel) > 60 ? 0.94 : 1.0,
+        response: open ? 0.28 : 0.22,
+        precision: 0.35,
+        onUpdate: (val) => applyDrawerPose(val, fadeRange),
+        onComplete: () => {
+          drawerSpring = null;
+          if (!drawerOpen) {
+            drawer.hidden = true;
+            drawerY = -sheetDrop;
+          } else {
+            drawerY = 0;
+            drawer.style.transform = 'translate3d(0, 0, 0)';
+            drawer.style.opacity = '1';
+          }
+        },
+      });
+    }
+
+    // Initialize closed state cleanly
+    drawer.style.transform = 'translate3d(0, -48px, 0)';
+    drawer.style.opacity = '0';
+
     menuBtn.addEventListener('click', () => {
-      setDrawerOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+      setDrawerOpen(!drawerOpen, { immediate: lastInputWasKeyboard });
     });
+
+    drawer.addEventListener(
+      'click',
+      (e) => {
+        if (performance.now() < suppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true
+    );
+
     drawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => setDrawerOpen(false));
     });
+
+    // 1:1 Pointer Events upward drag-to-dismiss with Apple rubber-banding & momentum projection
+    drawer.addEventListener('pointerdown', (e) => {
+      if (!drawerOpen || e.button !== 0 || prefersReducedMotion()) return;
+      if (drawerSpring) {
+        drawerSpring.cancel();
+        drawerSpring = null;
+      }
+      dragState = {
+        pointerId: e.pointerId,
+        startY: e.clientY,
+        baseY: drawerY,
+        lastY: e.clientY,
+        lastTime: performance.now(),
+        velocityY: 0,
+        dragging: false,
+      };
+    });
+
+    drawer.addEventListener('pointermove', (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const dy = e.clientY - dragState.startY;
+
+      if (!dragState.dragging) {
+        if (Math.abs(dy) < 7) return;
+        // Let inner scroll work naturally if user is scrolled down inside drawer
+        if (drawer.scrollTop > 0 && dy > 0) {
+          dragState = null;
+          return;
+        }
+        dragState.dragging = true;
+        try { drawer.setPointerCapture(e.pointerId); } catch {}
+      }
+
+      const now = performance.now();
+      const dt = Math.max(0.004, (now - dragState.lastTime) / 1000);
+      const instantVel = (e.clientY - dragState.lastY) / dt;
+      dragState.velocityY = dragState.velocityY * 0.6 + instantVel * 0.4;
+      dragState.lastY = e.clientY;
+      dragState.lastTime = now;
+
+      const rawY = dragState.baseY + dy;
+      const travel = getDrawerTravel();
+      const visualY = rawY > 0 ? rubberband(rawY, 180, 0.55) : Math.max(-travel, rawY);
+      applyDrawerPose(visualY, travel);
+    });
+
+    const endDrawerDrag = (e) => {
+      if (!dragState || e.pointerId !== dragState.pointerId) return;
+      const wasDragging = dragState.dragging;
+      const vy = dragState.velocityY;
+      dragState = null;
+      try {
+        if (drawer.hasPointerCapture(e.pointerId)) drawer.releasePointerCapture(e.pointerId);
+      } catch {}
+
+      if (!wasDragging) return;
+      suppressClickUntil = performance.now() + 250;
+      const travel = getDrawerTravel();
+      const projectedEnd = drawerY + project(vy, 0.998);
+      const shouldClose = projectedEnd < -Math.max(48, travel * 0.3) || drawerY < -travel * 0.4;
+      setDrawerOpen(!shouldClose, { velocity: vy, fromDrag: true });
+    };
+
+    drawer.addEventListener('pointerup', endDrawerDrag);
+    drawer.addEventListener('pointercancel', endDrawerDrag);
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
-        setDrawerOpen(false);
+      if (e.key === 'Escape' && drawerOpen) {
+        setDrawerOpen(false, { immediate: true });
         menuBtn.focus();
       }
     });
+
     document.addEventListener('click', (e) => {
-      if (
-        menuBtn.getAttribute('aria-expanded') === 'true' &&
-        !drawer.contains(e.target) &&
-        !menuBtn.contains(e.target)
-      ) {
+      if (drawerOpen && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
         setDrawerOpen(false);
       }
     });
   }
 
   /* =========================================================
-     3. Hero Auto-Sizing Kinetic Word Pill (Apple-Smooth Motion)
+     3. Hero Auto-Sizing Kinetic Word Pill (Critically Damped Spring)
      ========================================================= */
   const wordPill = document.getElementById('hero-word-pill');
   const wordSizer = document.getElementById('hero-word-sizer');
@@ -184,6 +411,8 @@
     let wordIdx = 0;
     let wordTimer = null;
     let heroInView = true;
+    let widthSpring = null;
+    let currentPillWidth = 0;
 
     const measurePillWidth = (text) => {
       wordSizer.textContent = text;
@@ -198,17 +427,42 @@
       return Math.min(maxAllowed, Math.ceil(textWidth + chromeX + 2));
     };
 
+    const setPillWidth = (targetWidth, { instant = false } = {}) => {
+      const prevVel = widthSpring ? widthSpring.getVelocity() : 0;
+      const fromWidth = widthSpring ? widthSpring.getValue() : currentPillWidth || targetWidth;
+      if (widthSpring) {
+        widthSpring.cancel();
+        widthSpring = null;
+      }
+
+      if (instant || prefersReducedMotion() || Math.abs(targetWidth - fromWidth) < 0.5) {
+        currentPillWidth = targetWidth;
+        wordPill.style.width = `${targetWidth}px`;
+        return;
+      }
+
+      widthSpring = animateSpring({
+        from: fromWidth,
+        to: targetWidth,
+        velocity: prevVel,
+        damping: 1.0,
+        response: 0.42,
+        precision: 0.15,
+        onUpdate: (w) => {
+          currentPillWidth = w;
+          wordPill.style.width = `${w.toFixed(2)}px`;
+        },
+        onComplete: () => {
+          currentPillWidth = targetWidth;
+          wordPill.style.width = `${targetWidth}px`;
+          widthSpring = null;
+        },
+      });
+    };
+
     const syncCurrentWidth = ({ instant = false } = {}) => {
       const currentText = HERO_WORDS[wordIdx] || 'operations';
-      if (instant) {
-        const prevTransition = wordPill.style.transition;
-        wordPill.style.transition = 'none';
-        wordPill.style.width = `${measurePillWidth(currentText)}px`;
-        void wordPill.offsetWidth;
-        wordPill.style.transition = prevTransition;
-      } else {
-        wordPill.style.width = `${measurePillWidth(currentText)}px`;
-      }
+      setPillWidth(measurePillWidth(currentText), { instant });
     };
 
     syncCurrentWidth({ instant: true });
@@ -228,12 +482,12 @@
 
       const currentEl = wordStage.querySelector('.keyframe-word');
       const nextWidth = measurePillWidth(nextWord);
-      wordPill.style.width = `${nextWidth}px`;
+      setPillWidth(nextWidth);
 
       if (currentEl) {
         currentEl.classList.remove('is-current', 'is-entering');
         currentEl.classList.add('is-leaving');
-        setTimeout(() => currentEl.remove(), prefersReducedMotion() ? 220 : 340);
+        setTimeout(() => currentEl.remove(), prefersReducedMotion() ? 220 : 280);
       }
 
       const incoming = document.createElement('span');
@@ -266,6 +520,10 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         clearTimeout(wordTimer);
+        if (widthSpring) {
+          widthSpring.cancel();
+          widthSpring = null;
+        }
       } else if (heroInView) {
         syncCurrentWidth({ instant: true });
         scheduleNext();
@@ -302,16 +560,36 @@
   };
 
   const roleBtns = document.querySelectorAll('.role-btn');
+  const roleBox = document.querySelector('.role-outcome-box');
   const roleTitle = document.getElementById('role-title');
   const roleDesc = document.getElementById('role-desc');
+  let roleSwapTimer = null;
 
   roleBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const info = ROLES[btn.dataset.role];
       if (!info) return;
       roleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      if (roleTitle) roleTitle.textContent = info.title;
-      if (roleDesc) roleDesc.textContent = info.desc;
+
+      const applyRole = () => {
+        if (roleTitle) roleTitle.textContent = info.title;
+        if (roleDesc) roleDesc.textContent = info.desc;
+      };
+
+      clearTimeout(roleSwapTimer);
+      if (!roleBox || prefersReducedMotion() || e.detail === 0 || lastInputWasKeyboard) {
+        if (roleBox) roleBox.dataset.swapping = 'false';
+        applyRole();
+      } else {
+        roleBox.dataset.swapping = 'true';
+        roleSwapTimer = setTimeout(() => {
+          applyRole();
+          requestAnimationFrame(() => {
+            roleBox.dataset.swapping = 'false';
+          });
+        }, 85);
+      }
+
       trackEvent('role_preview_click', { role: btn.dataset.role });
     });
   });
@@ -520,9 +798,9 @@
       const v = (form.elements.namedItem(k)?.value || '').trim();
       if (v) filled += 1;
     });
-    // Endowed progress baseline starts at 25% and reaches 100% smoothly
+    // Endowed progress baseline starts at 25% and reaches 100% smoothly via compositor-only scaleX
     const pct = Math.min(100, Math.round(25 + (filled / watched.length) * 75));
-    progressFill.style.width = `${pct}%`;
+    progressFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
     progressPct.textContent = `${pct}% ready`;
     if (progressText) {
       if (pct >= 100) progressText.textContent = 'All required details ready to send';
@@ -542,11 +820,17 @@
     updateFormProgress();
   }
 
-  function activateIndustry(key, { scroll = false, userInitiated = false } = {}) {
+  let indSwapTimer = null;
+
+  function activateIndustry(key, { scroll = false, userInitiated = false, immediate = false } = {}) {
     const item = INDUSTRIES[key];
     if (!item || !indStage) return;
 
-    indTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ind === key)));
+    indTabs.forEach((t) => {
+      const active = t.dataset.ind === key;
+      t.setAttribute('aria-selected', String(active));
+      t.setAttribute('tabindex', active ? '0' : '-1');
+    });
     quickChips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.jumpIndustry === key)));
 
     const render = () => {
@@ -592,16 +876,18 @@
       }
     };
 
-    if (prefersReducedMotion()) {
+    clearTimeout(indSwapTimer);
+    if (immediate || prefersReducedMotion() || lastInputWasKeyboard) {
+      indStage.dataset.swapping = 'false';
       render();
     } else {
       indStage.dataset.swapping = 'true';
-      setTimeout(() => {
+      indSwapTimer = setTimeout(() => {
         render();
         requestAnimationFrame(() => {
           indStage.dataset.swapping = 'false';
         });
-      }, 110);
+      }, 95);
     }
 
     if (userInitiated) {
@@ -615,17 +901,32 @@
     }
   }
 
-  indTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
+  const indTabList = Array.from(indTabs);
+  indTabList.forEach((tab, idx) => {
+    tab.setAttribute('tabindex', tab.getAttribute('aria-selected') === 'true' ? '0' : '-1');
+    tab.addEventListener('click', (e) => {
       if (tab.getAttribute('aria-selected') !== 'true') {
-        activateIndustry(tab.dataset.ind, { userInitiated: true });
+        activateIndustry(tab.dataset.ind, { userInitiated: true, immediate: e.detail === 0 });
+      }
+    });
+    tab.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % indTabList.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + indTabList.length) % indTabList.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = indTabList.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        const nextTab = indTabList[nextIdx];
+        nextTab.focus();
+        activateIndustry(nextTab.dataset.ind, { userInitiated: true, immediate: true });
       }
     });
   });
 
   quickChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      activateIndustry(chip.dataset.jumpIndustry, { scroll: true, userInitiated: true });
+    chip.addEventListener('click', (e) => {
+      activateIndustry(chip.dataset.jumpIndustry, { scroll: true, userInitiated: true, immediate: e.detail === 0 });
     });
   });
 
@@ -633,7 +934,7 @@
   try {
     const savedInd = sessionStorage.getItem('boat_selected_industry');
     if (savedInd && INDUSTRIES[savedInd]) {
-      activateIndustry(savedInd, { scroll: false, userInitiated: false });
+      activateIndustry(savedInd, { scroll: false, userInitiated: false, immediate: true });
       const it = INDUSTRIES[savedInd];
       applyPrefill({ orgType: it.orgType, orgSize: it.orgSize, pkg: it.pkg });
     }
@@ -726,35 +1027,63 @@
   });
 
   /* =========================================================
-     8. Smooth Interruptible FAQ Accordion
+     8. Smooth Interruptible Live-Height FAQ Accordion
      ========================================================= */
   document.querySelectorAll('details.faq-item').forEach((details) => {
     const summary = details.querySelector('summary');
     const body = details.querySelector('.faq-body');
     if (!summary || !body) return;
     let anim = null;
+    let isClosing = false;
 
     summary.addEventListener('click', (e) => {
-      if (prefersReducedMotion() || !body.animate) return;
+      if (prefersReducedMotion() || !body.animate || e.detail === 0 || lastInputWasKeyboard) {
+        if (anim) {
+          anim.cancel();
+          anim = null;
+        }
+        isClosing = false;
+        return;
+      }
       e.preventDefault();
-      if (anim) anim.cancel();
 
-      if (!details.open) {
+      const liveH = body.getBoundingClientRect().height;
+      const liveOpacity = parseFloat(window.getComputedStyle(body).opacity || '1');
+      if (anim) {
+        anim.cancel();
+        anim = null;
+      }
+
+      const shouldOpen = !details.open || isClosing;
+      if (shouldOpen) {
+        isClosing = false;
         details.open = true;
-        const endH = body.offsetHeight;
+        const endH = body.scrollHeight;
+        const startH = liveH > 0 ? Math.min(liveH, endH) : 0;
+        const startOp = liveH > 0 ? liveOpacity : 0;
         anim = body.animate(
-          [{ height: '0px', opacity: 0 }, { height: `${endH}px`, opacity: 1 }],
-          { duration: 210, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          [
+            { height: `${startH}px`, opacity: startOp },
+            { height: `${endH}px`, opacity: 1 },
+          ],
+          { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
         );
-        anim.onfinish = () => { anim = null; };
+        anim.onfinish = () => {
+          anim = null;
+        };
       } else {
-        const startH = body.offsetHeight;
+        isClosing = true;
+        const startH = liveH > 0 ? liveH : body.scrollHeight;
         anim = body.animate(
-          [{ height: `${startH}px`, opacity: 1 }, { height: '0px', opacity: 0 }],
-          { duration: 170, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          [
+            { height: `${startH}px`, opacity: liveOpacity },
+            { height: '0px', opacity: 0 },
+          ],
+          { duration: 180, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
         );
         anim.onfinish = () => {
           details.open = false;
+          isClosing = false;
           anim = null;
         };
       }
