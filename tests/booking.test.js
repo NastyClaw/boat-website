@@ -67,3 +67,32 @@ test('email contains every booking detail and escapes HTML', () => {
   }
   assert.ok(!html.includes('<script>'));
 });
+
+test('all 9 BOAT Feature Brief industries and member sizes pass validation', async () => {
+  const industries = [
+    ['SACCO', '501–2,500 members'],
+    ['Microfinance (MFI)', 'Up to 500 members'],
+    ['School', '301–800 students'],
+    ['Hotel & lodge', '11–50 people'],
+    ['Retail & wholesale', '1–10 people'],
+    ['Manufacturing', '51–200 people'],
+    ['Clinic & pharmacy', '11–50 people'],
+    ['VSLA group', 'Up to 500 members'],
+    ['Accounting practice', '11–50 people'],
+  ];
+  for (const [organizationType, organizationSize] of industries) {
+    const res = validateBooking({ ...good(), organizationType, organizationSize });
+    assert.equal(res.ok, true, `Expected ${organizationType} (${organizationSize}) to pass`);
+  }
+  const savedRes = await handleBooking({
+    body: {
+      ...good(),
+      organization: 'Rwenzori Growers SACCO',
+      organizationType: 'SACCO',
+      organizationSize: '501–2,500 members',
+      message: 'Location: Fort Portal | Current: Excel | Priority: SACCO or MFI core',
+    },
+    ip: '2.2.2.2',
+  });
+  assert.equal(savedRes.status, 200);
+});

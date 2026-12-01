@@ -60,7 +60,15 @@ const server = http.createServer(async (req, res) => {
   try {
     if ((await stat(file)).isDirectory()) file = path.join(file, 'index.html');
   } catch {
-    file = path.join(ROOT, '404.html');
+    try {
+      if (!path.extname(file) && (await stat(file + '.html')).isFile()) {
+        file = file + '.html';
+      } else {
+        file = path.join(ROOT, '404.html');
+      }
+    } catch {
+      file = path.join(ROOT, '404.html');
+    }
   }
   try {
     const data = await readFile(file);
