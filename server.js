@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 try { process.loadEnvFile?.('.env'); } catch { /* no .env file — rely on real env vars */ }
 
 const { handleBooking } = await import('./lib/booking.js');
+const { handleCmsRequest } = await import('./lib/cms.js');
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 const PORT = Number(process.env.PORT || 3000);
@@ -38,6 +39,33 @@ async function readJson(req, limit = 20_000) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+
+  if (url.pathname === '/api/cms') {
+    let body = null;
+    if (req.method === 'POST') {
+      try {
+        body = await readJson(req, 40_000);
+      } catch (e) {
+        return send(res, e.status || 400, JSON.stringify({ ok: false, message: 'Invalid request.' }), {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-store',
+        });
+      }
+    }
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    try {
+      const out = await handleCmsRequest({ method: req.method, url: req.url, headers: req.headers, body, ip });
+      const extraHeaders = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
+      if (out.cookies?.length) extraHeaders['Set-Cookie'] = out.cookies;
+      return send(res, out.status, JSON.stringify(out.json), extraHeaders);
+    } catch (err) {
+      console.error('[cms]', err);
+      return send(res, 500, JSON.stringify({ ok: false, message: 'Could not save CMS change.' }), {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+      });
+    }
+  }
 
   if (url.pathname === '/api/book-demo') {
     const json = (s, o) => send(res, s, JSON.stringify(o), { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });

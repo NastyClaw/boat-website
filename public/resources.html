@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Resources, Implementation &amp; Controls Guide | BOAT Uganda</title>
-  <meta name="description" content="How BOAT handles implementation, data imports, BOAT Academy staff training, role-based controls, and scoped integrations for Ugandan organizations.">
+  <title>Setup, Migration &amp; Data Safety Guide | BOAT Uganda</title>
+  <meta name="description" content="See how our Uganda team moves your existing Excel or notebook lists, trains your staff, and keeps your organization's books safe.">
   <meta name="theme-color" content="#020617">
   <link rel="icon" type="image/svg+xml" href="/assets/boat-logo-square.svg">
   <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,11 +26,11 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
-        <a class="nav-link" href="/#platform">Platform</a>
+        <a class="nav-link" href="/platform">Platform</a>
         <a class="nav-link" href="/solutions">Solutions</a>
         <a class="nav-link" href="/modules">Modules</a>
+        <a class="nav-link" href="/packages">Packages</a>
         <a class="nav-link" href="/resources" aria-current="page">Resources</a>
-        <a class="nav-link" href="/#packages">Packages</a>
       </nav>
 
       <div class="header-actions">
@@ -40,7 +40,7 @@
             <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a class="btn btn-emerald btn-sm" href="/#book">Request a demo</a>
+        <a class="btn btn-emerald btn-sm" href="/book">Book a demo</a>
         <button class="menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path id="menu-icon-path" d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -52,15 +52,16 @@
 
     <div class="mobile-drawer" id="mobile-drawer" data-open="false" hidden>
       <nav class="mobile-drawer-links" aria-label="Mobile navigation">
-        <a href="/">Homepage</a>
-        <a href="/solutions">Industry solutions</a>
-        <a href="/modules">Searchable modules</a>
-        <a href="/resources">Resources &amp; rollout guide</a>
-        <a href="/#packages">Workflow packages</a>
+        <a href="/">Home</a>
+        <a href="/platform">How BOAT works</a>
+        <a href="/solutions">Solutions by industry</a>
+        <a href="/modules">Modules</a>
+        <a href="/packages">Starting packages</a>
+        <a href="/resources">Setup &amp; guides</a>
       </nav>
       <div class="mobile-drawer-actions">
         <a class="btn btn-ghost-navy btn-sm js-app-link" href="https://boat-frontend.vercel.app/?page=dashboard" target="_blank" rel="noopener noreferrer">Sign in</a>
-        <a class="btn btn-emerald btn-sm" href="/#book">Request a demo</a>
+        <a class="btn btn-emerald btn-sm" href="/book">Book a demo</a>
       </div>
     </div>
   </header>
@@ -68,15 +69,15 @@
   <main id="main">
     <section class="subpage-hero">
       <div class="wrap">
-        <h1>Implementation, training &amp; controls guide</h1>
+        <h1>How we get your team up and running safely</h1>
         <p>
-          How we set up BOAT for your organization, move your opening records safely, train your staff, and confirm integration scope without surprises.
+          Switching from exercise books or spreadsheets should never disrupt your counter. Here is how we move your lists, coach your staff, and protect your numbers.
         </p>
         <nav class="jump-pills" aria-label="Resource sections">
-          <a class="jump-pill" href="#rollout-guide">4-stage rollout</a>
-          <a class="jump-pill" href="#controls-guide">Roles &amp; controls</a>
-          <a class="jump-pill" href="#training-guide">BOAT Academy &amp; data</a>
-          <a class="jump-pill" href="#scope-guide">Connectivity &amp; EFRIS scope</a>
+          <a class="jump-pill" href="#rollout-guide">4-step setup</a>
+          <a class="jump-pill" href="#training-guide">Moving lists &amp; training</a>
+          <a class="jump-pill" href="#controls-guide">Data safety &amp; controls</a>
+          <a class="jump-pill" href="#scope-guide">Honest scoping</a>
         </nav>
       </div>
     </section>
@@ -85,83 +86,83 @@
       <div class="wrap solution-detail-list">
         <article class="solution-block" id="rollout-guide">
           <div>
-            <h2>How our four-stage rollout works</h2>
+            <h2>Four calm steps from notebooks to live books</h2>
             <p>
-              Changing how your team keeps records does not happen overnight. We break every deployment into four practical steps so daily work keeps moving smoothly.
+              We break every setup into four short steps so your daily work keeps moving without stress.
             </p>
             <ul class="solution-bullets">
-              <li><span class="check-circle" aria-hidden="true">1</span><span><strong>Discover:</strong> Map your organization type, operating workflows, staff roles, existing records, reporting needs, and priority controls.</span></li>
-              <li><span class="check-circle" aria-hidden="true">2</span><span><strong>Configure:</strong> Enable your required BOAT modules and define products or services, roles, permissions, financial settings, and workflows.</span></li>
-              <li><span class="check-circle" aria-hidden="true">3</span><span><strong>Migrate and train:</strong> Prepare CSV, Excel, or Google Sheets imports, check opening balances, and coach your teams with guided operational material.</span></li>
-              <li><span class="check-circle" aria-hidden="true">4</span><span><strong>Go live and improve:</strong> Launch your main workflow first, review reports and staff adoption, and add extra modules in planned phases.</span></li>
+              <li><span class="check-circle" aria-hidden="true">1</span><span><strong>Listen first:</strong> We look at what you run, who works at your counter, and which numbers you want to see every evening.</span></li>
+              <li><span class="check-circle" aria-hidden="true">2</span><span><strong>Switch on your tools:</strong> We set up only the modules, items, fees, or loan rules your team actually needs.</span></li>
+              <li><span class="check-circle" aria-hidden="true">3</span><span><strong>Load lists and train staff:</strong> We import your existing lists from Excel or CSV, check opening balances, and train your staff step by step.</span></li>
+              <li><span class="check-circle" aria-hidden="true">4</span><span><strong>Go live and grow:</strong> You launch your main workflow first, check your reports with us, and add extra tools later when ready.</span></li>
             </ul>
           </div>
           <aside class="solution-aside">
             <h3>Best way to start</h3>
-            <p style="font-size:0.88rem">Pick one priority workflow first, such as teller operations, school fee billing, or retail POS, then add payroll, assets, or budgets once your staff are confident.</p>
-            <a class="btn btn-emerald btn-sm" href="/#book">Plan your rollout</a>
-          </aside>
-        </article>
-
-        <article class="solution-block" id="controls-guide">
-          <div>
-            <h2>Role-aware access and financial controls</h2>
-            <p>
-              Good financial control means separating daily entry from management approval and keeping a clear trail when mistakes need fixing.
-            </p>
-            <ul class="solution-bullets">
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Configurable permissions for tellers, loan officers, bursars, cashiers, front-desk staff, teachers, storekeepers, accountants, and managers.</span></li>
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Organization-scoped data so each company, school, SACCO, or client workspace stays isolated.</span></li>
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Controlled correction and reversal workflows whenever a posted transaction needs adjustment.</span></li>
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Reconciliation tools across cash, float, and bank accounts for reliable management visibility.</span></li>
-            </ul>
-          </div>
-          <aside class="solution-aside">
-            <h3>Sign-in options</h3>
-            <div class="ind-mod-chips" style="margin-top:0">
-              <span class="ind-mod-chip">Full Login</span>
-              <span class="ind-mod-chip">Staff PIN</span>
-              <span class="ind-mod-chip">Member PIN</span>
-            </div>
-            <p style="font-size:0.85rem">Approval steps and permissions are configured around your organization's internal policies during setup.</p>
+            <p style="font-size:0.88rem">Fix one daily headache first, like shop stock, school fee balances, or teller cash. Add payroll or budgets once your team feels at home.</p>
+            <a class="btn btn-emerald btn-sm" href="/book">Plan your setup</a>
           </aside>
         </article>
 
         <article class="solution-block" id="training-guide">
           <div>
-            <h2>BOAT Academy &amp; moving existing records</h2>
+            <h2>Moving from Excel or paper, plus BOAT Academy</h2>
             <p>
-              Whether your staff are seasoned accountants or first-time computer users at a sales counter, BOAT keeps daily screens simple to learn.
+              Whether your staff are experienced accountants or using a counter screen for the first time, BOAT keeps daily tasks straightforward.
             </p>
             <ul class="solution-bullets">
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>BOAT Academy provides role-matched training support so new staff can learn their duties step by step.</span></li>
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Import lists of members, students, customers, suppliers, stock items, and opening balances from CSV, Excel, or mapped Google Sheets.</span></li>
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Validate opening figures with your finance lead before switching over from paper books or older tools.</span></li>
+              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Import members, students, customers, suppliers, stock items, and opening balances from CSV or Excel files<span data-cms-feature="boat-connect" hidden> or mapped Google Sheets</span>.</span></li>
+              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Check every opening figure with your manager or accountant before switching over.</span></li>
+              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Train new hires fast with BOAT Academy guides matched to each staff role.</span></li>
             </ul>
           </div>
           <aside class="solution-aside">
-            <h3>For implementation partners</h3>
-            <p style="font-size:0.88rem">Accountants and advisors helping clients replace disconnected tools can review supported workflows directly with our team.</p>
-            <a class="btn btn-navy btn-sm" href="/?org=Accounting+practice&amp;pkg=Client+%26+multi-organization#book">Talk to an advisor</a>
+            <h3>For accountants &amp; advisors</h3>
+            <p style="font-size:0.88rem">Helping clients clean up messy books? Ask our team for a multi-client workspace walkthrough.</p>
+            <a class="btn btn-navy btn-sm" href="/book?org=Accounting+practice&amp;pkg=Client+%26+multi-organization">Talk to an advisor</a>
+          </aside>
+        </article>
+
+        <article class="solution-block" id="controls-guide">
+          <div>
+            <h2>Your books stay safe and private</h2>
+            <p>
+              Good controls protect honest staff and give owners peace of mind when they are away from the counter.
+            </p>
+            <ul class="solution-bullets">
+              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Every business, school, or SACCO sits in its own private workspace.</span></li>
+              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Tellers, cashiers, bursars, and storekeepers only see the actions allowed for their role.</span></li>
+              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Posted mistakes are fixed through recorded reversals rather than silent edits, keeping your audit trail clean.</span></li>
+            </ul>
+          </div>
+          <aside class="solution-aside">
+            <h3>Sign-in modes</h3>
+            <div class="ind-mod-chips" style="margin-top:0">
+              <span class="ind-mod-chip">Full Login</span>
+              <span class="ind-mod-chip">Quick Staff PIN</span>
+              <span class="ind-mod-chip" data-cms-feature="communications" hidden>Member PIN</span>
+            </div>
+            <p style="font-size:0.85rem">You choose who approves purchases, loans, or stock adjustments during setup.</p>
           </aside>
         </article>
 
         <article class="solution-block" id="scope-guide">
           <div>
-            <h2>How EFRIS, payment &amp; integration scope is confirmed</h2>
+            <h2>No false promises before you start</h2>
             <p>
-              We believe in clear, honest expectations before you commit. Here is how compliance and connectivity features are scoped:
+              We tell you plainly what works out of the box today and confirm your exact setup before you commit.
             </p>
             <ul class="solution-bullets">
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>BOAT supports configurable EFRIS settings, product and tax mapping, fiscal receipt rules, offline recovery, validation, and accounting reconciliation.</span></li>
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>BOAT Connect provides API clients, webhooks, external accounting endpoints, and bank-feed or mobile-money connector designs.</span></li>
-              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Because bank, mobile-money, regulatory, offline, and third-party setups vary by customer, we confirm exact coverage and commercial scope during discovery.</span></li>
+              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>Core accounting, POS, stock, school fees, SACCO savings and loans, hospitality, and production workflows are ready to configure around your setup.</span></li>
+              <li><span class="check-circle" aria-hidden="true">&#10003;</span><span>During your demo, we review your daily workflow and confirm clearly what is ready now before you pay anything.</span></li>
+              <li data-cms-feature="compliance-efris" hidden><span class="check-circle" aria-hidden="true">&#10003;</span><span>Configurable EFRIS tax mapping, fiscal receipts, validation, and reconciliation are scoped directly with your finance team.</span></li>
+              <li data-cms-feature="boat-connect" hidden><span class="check-circle" aria-hidden="true">&#10003;</span><span>BOAT Connect API clients, webhooks, external accounting endpoints, and bank-feed or mobile-money connectors are scoped for your setup.</span></li>
             </ul>
           </div>
           <aside class="solution-aside">
-            <h3>Have a specific setup?</h3>
-            <p style="font-size:0.88rem">Share your current tools and compliance requirements in your demo request so we prepare an accurate walkthrough.</p>
-            <a class="btn btn-emerald btn-sm" href="/#book">Request a BOAT demo</a>
+            <h3>Have a specific question?</h3>
+            <p style="font-size:0.88rem">Tell us what tools you use today when booking your walkthrough and we will give you a straight answer.</p>
+            <a class="btn btn-emerald btn-sm" href="/book">Book a free demo</a>
           </aside>
         </article>
       </div>
@@ -172,7 +173,7 @@
     <div class="wrap">
       <div class="footer-bottom is-compact">
         <p>&copy; <span id="footer-year">2026</span> Business Operations Automation Technologies (BOAT). Uganda.</p>
-        <p><a href="/">Homepage</a> · <a href="/solutions">Solutions</a> · <a href="/modules">Modules</a> · <a class="js-app-link" href="https://boat-frontend.vercel.app/?page=dashboard" target="_blank" rel="noopener noreferrer">Sign in to BOAT app</a></p>
+        <p><a href="/">Home</a> · <a href="/platform">Platform</a> · <a href="/solutions">Solutions</a> · <a href="/modules">Modules</a> · <a href="/book">Book a demo</a></p>
       </div>
     </div>
   </footer>

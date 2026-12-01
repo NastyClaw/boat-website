@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-UG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BOAT Website Feature Manager</title>
+  <meta name="theme-color" content="#020617">
+  <link rel="icon" type="image/svg+xml" href="/assets/boat-logo-square.svg">
+  <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="cms-shell">
+  <header class="site-header" id="site-header" data-scrolled="true">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="View public BOAT website">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="17" y="5" width="1.8" height="16" rx="0.9" fill="#38BDF8"/>
+          <path d="M18.8 5.5L28.8 19.5H18.8V5.5Z" fill="#22D3EE"/>
+          <path d="M17 10.5L9.2 19.5H17V10.5Z" fill="#67E8F9"/>
+          <path d="M6.5 22.2H29.5C27.5 27.2 23.4 30 18 30C12.6 30 8.5 27.2 6.5 22.2Z" fill="#10B981"/>
+        </svg>
+        <span>BOAT <span style="font-weight:500; color:var(--on-navy-muted); font-size:0.92rem">· Website Manager</span></span>
+      </a>
+
+      <div style="display:flex; align-items:center; gap:10px">
+        <a class="signin-link" href="/modules" target="_blank" rel="noopener noreferrer">
+          Preview Modules
+          <svg class="ico ico-diag" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="btn btn-ghost-navy btn-sm" id="cms-logout-btn" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. SIGN IN VIEW -->
+    <section class="cms-login-wrap" id="cms-login-view">
+      <div class="cms-login-card">
+        <span class="pill-tag">Admin access only</span>
+        <h1 style="font-size:1.65rem; margin-top:12px">Feature CMS sign in</h1>
+        <p style="margin-top:6px; font-size:0.92rem; color:var(--muted)">
+          Sign in to switch website features on or off, edit descriptions, or update your admin password.
+        </p>
+
+        <form id="cms-login-form" style="margin-top:20px; display:grid; gap:14px" novalidate>
+          <div class="field">
+            <label for="cms-user">Username</label>
+            <input id="cms-user" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="cms-pass">Password</label>
+            <input id="cms-pass" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="form-alert" id="cms-login-err" role="alert" hidden></div>
+          <button class="btn btn-emerald" id="cms-login-submit" type="submit" style="width:100%">
+            Sign in to manager
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. AUTHENTICATED CMS DASHBOARD -->
+    <section class="wrap" id="cms-app-view" hidden>
+      <div class="cms-top-bar">
+        <div>
+          <h1 style="font-size:clamp(1.55rem, 2.8vw, 2.1rem)">Website features &amp; modules</h1>
+          <p style="margin-top:4px; color:var(--muted); font-size:0.95rem">
+            Features switched <strong>Off</strong> stay completely hidden from visitors across the public website until you turn them on.
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px">
+          <span class="cms-status-pill is-on" id="cms-storage-badge">Checking storage...</span>
+          <button class="btn btn-navy btn-sm" id="cms-new-btn" type="button">+ Add new feature</button>
+        </div>
+      </div>
+
+      <!-- Optional Supabase SQL setup banner if SUPABASE_URL is set without tables yet -->
+      <div class="cms-panel" id="cms-sql-banner" style="margin-bottom:22px; border-color:var(--emerald-500); background:var(--mist-50)" hidden>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px">
+          <div>
+            <h2 style="font-size:1.1rem">Connect permanent Supabase storage</h2>
+            <p style="font-size:0.88rem; color:var(--muted); margin-top:4px">
+              Paste the SQL from <code>supabase/cms_schema.sql</code> into your Supabase SQL Editor once so toggles and admin password changes persist across deployments.
+            </p>
+          </div>
+          <button class="btn btn-emerald btn-sm" id="cms-toggle-sql-btn" type="button">Show Supabase SQL</button>
+        </div>
+        <div id="cms-sql-drawer" hidden>
+          <pre class="cms-sql-box" id="cms-sql-code"></pre>
+          <div style="margin-top:10px">
+            <button class="btn btn-outline btn-sm" id="cms-copy-sql-btn" type="button">Copy SQL</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cms-grid">
+        <!-- LEFT: FEATURE TOGGLE LIST -->
+        <div class="cms-panel">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px">
+            <h2 style="font-size:1.22rem">BOAT features (<span id="cms-count">0</span>)</h2>
+            <span id="cms-toast" style="font-size:0.84rem; font-weight:700; color:var(--emerald-700)" aria-live="polite"></span>
+          </div>
+
+          <div class="dir-filters" id="cms-status-filters" role="group" aria-label="Filter by visibility" style="margin-top:14px">
+            <button class="dir-filter-btn" type="button" data-cms-filter="all" aria-pressed="true">All (<span id="cms-cnt-all">0</span>)</button>
+            <button class="dir-filter-btn" type="button" data-cms-filter="off" aria-pressed="false">Hidden / Off (<span id="cms-cnt-off">0</span>)</button>
+            <button class="dir-filter-btn" type="button" data-cms-filter="on" aria-pressed="false">Live (<span id="cms-cnt-on">0</span>)</button>
+          </div>
+
+          <div class="cms-feature-list" id="cms-feature-list"></div>
+        </div>
+
+        <!-- RIGHT: FEATURE EDITOR + ADMIN CREDENTIALS -->
+        <div style="display:grid; gap:22px">
+          <!-- Feature Editor Card -->
+          <div class="cms-panel" id="cms-editor-panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px">
+              <h2 style="font-size:1.18rem" id="cms-editor-heading">Add or edit a feature</h2>
+              <button class="cms-link-btn" id="cms-editor-reset" type="button">Clear</button>
+            </div>
+            <p style="margin-top:4px; font-size:0.86rem; color:var(--muted)">
+              Click <strong>Edit</strong> next to any feature on the left, or fill this form to create a new module card.
+            </p>
+
+            <form id="cms-feature-form" style="margin-top:16px; display:grid; gap:12px" novalidate>
+              <input id="ef-id" name="id" type="hidden" value="">
+
+              <div class="field">
+                <label for="ef-title">Feature title</label>
+                <input id="ef-title" name="title" type="text" placeholder="e.g. Compliance &amp; EFRIS" required maxlength="90">
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ef-badge">Short tag</label>
+                  <input id="ef-badge" name="badge" type="text" placeholder="e.g. Manage money" maxlength="40">
+                </div>
+
+                <div class="field">
+                  <label for="ef-category">Group filter</label>
+                  <select id="ef-category" name="category">
+                    <option value="operations">Operations</option>
+                    <option value="finance">Money &amp; books</option>
+                    <option value="operations finance">Operations &amp; Money</option>
+                    <option value="people">Staff &amp; payroll</option>
+                    <option value="connectivity">Imports &amp; branches</option>
+                    <option value="people connectivity">Communications &amp; channels</option>
+                    <option value="compliance">Compliance</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ef-summary">Simple description shown to visitors</label>
+                <textarea id="ef-summary" name="summary" placeholder="Explain in plain words how this helps the customer..." required maxlength="420"></textarea>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ef-pkg">Demo package <span class="opt">(optional)</span></label>
+                  <select id="ef-pkg" name="ctaPkg">
+                    <option value="">None</option>
+                    <option value="Finance foundation">Finance foundation</option>
+                    <option value="Sales and service">Sales and service</option>
+                    <option value="SACCO or MFI core">SACCO or MFI core</option>
+                    <option value="School finance">School finance</option>
+                    <option value="Hospitality operations">Hospitality operations</option>
+                    <option value="Production operations">Production operations</option>
+                    <option value="Client &amp; multi-organization">Client &amp; multi-organization</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="ef-order">Display order</label>
+                  <input id="ef-order" name="sortOrder" type="number" value="100" min="1" max="999">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="ef-keywords">Search words <span class="opt">(optional)</span></label>
+                <input id="ef-keywords" name="keywords" type="text" placeholder="e.g. efris ura tax fiscal receipt" maxlength="300">
+              </div>
+
+              <label style="display:flex; align-items:center; gap:10px; font-size:0.9rem; font-weight:700; cursor:pointer">
+                <input id="ef-enabled" name="enabled" type="checkbox" style="width:18px; height:18px; accent-color:var(--emerald-600)">
+                <span>Show this feature live on the public website</span>
+              </label>
+
+              <div class="form-alert" id="cms-editor-err" role="alert" hidden></div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px">
+                <button class="btn btn-emerald btn-sm" id="cms-save-feature-btn" type="submit">Save feature</button>
+                <button class="btn btn-outline btn-sm" id="cms-delete-feature-btn" type="button" hidden>Delete</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Admin Credentials Settings Card -->
+          <div class="cms-panel">
+            <h2 style="font-size:1.18rem">Admin login settings</h2>
+            <p style="margin-top:4px; font-size:0.86rem; color:var(--muted)">
+              Signed in as <strong id="cms-current-user">admin</strong>. Change the default username and password anytime below.
+            </p>
+
+            <form id="cms-cred-form" style="margin-top:16px; display:grid; gap:12px" novalidate>
+              <div class="field">
+                <label for="cred-current">Current password</label>
+                <input id="cred-current" name="currentPassword" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="cred-user">New username</label>
+                <input id="cred-user" name="newUsername" type="text" autocomplete="username" placeholder="e.g. boatadmin" required minlength="3" maxlength="50">
+              </div>
+              <div class="field">
+                <label for="cred-pass">New password</label>
+                <input id="cred-pass" name="newPassword" type="password" autocomplete="new-password" placeholder="At least 4 characters" required minlength="4" maxlength="120">
+              </div>
+
+              <div class="form-alert" id="cms-cred-err" role="alert" hidden></div>
+              <p id="cms-cred-ok" style="font-size:0.86rem; font-weight:700; color:var(--emerald-700)" hidden></p>
+
+              <button class="btn btn-navy btn-sm" type="submit">Update username &amp; password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/manage.js"></script>
+</body>
+</html>

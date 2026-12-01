@@ -534,28 +534,48 @@
   }
 
   /* =========================================================
-     4. Interactive Role Switcher & Approval Preview (#platform)
+     Legacy Anchor Redirects to Dedicated Pages (/book, /platform, /packages)
+     ========================================================= */
+  if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
+    const h = window.location.hash;
+    const qs = window.location.search || '';
+    if (h === '#book') {
+      window.location.replace(`/book${qs}`);
+      return;
+    }
+    if (h === '#platform') {
+      window.location.replace(`/platform${qs}`);
+      return;
+    }
+    if (h === '#packages') {
+      window.location.replace(`/packages${qs}`);
+      return;
+    }
+  }
+
+  /* =========================================================
+     4. Interactive Role Switcher & Approval Preview (/platform)
      ========================================================= */
   const ROLES = {
     teller: {
       title: 'Teller & loan officer view',
-      desc: 'Opens till sessions, receives savings, pays withdrawals, and prepares loan applications without access to change posted management accounts.',
+      desc: 'Opens the morning till, records member savings, pays withdrawals, and prepares loan files without permission to edit posted management accounts.',
     },
     bursar: {
       title: 'School bursar & teacher view',
-      desc: 'Manages classes, fee invoices, bursaries, parent receipts, petty cash, and Vote Book budgets while keeping school accounts organized.',
+      desc: 'Bills class fees, applies bursaries, prints parent receipts, and tracks petty cash and Vote Book spending while keeping school books tidy.',
     },
     cashier: {
       title: 'Cashier & front-desk view',
-      desc: 'Rings quick counter sales, scans barcodes, checks in hotel guests, or bills clinic visits using a quick Staff PIN.',
+      desc: 'Signs in with a quick PIN to ring shop sales, scan barcodes, check in hotel guests, or bill clinic and pharmacy items.',
     },
     production: {
-      title: 'Production & storekeeper view',
-      desc: 'Handles store requisitions, stock counts, bills of materials, work orders, job cards, and quality checks on the shop floor.',
+      title: 'Storekeeper & factory view',
+      desc: 'Approves store requests, counts shelf stock, and tracks raw materials through work orders, job cards, and quality checks.',
     },
     accountant: {
-      title: 'Accountant, manager & director view',
-      desc: 'Reviews approvals, reconciles cash and bank accounts, runs budgets and trial balances, and reads clear financial statements.',
+      title: 'Owner, manager & accountant view',
+      desc: 'Approves purchases and loans, matches cash and bank balances, and reads live daily profit, trial balances, and financial statements.',
     },
   };
 
@@ -602,178 +622,169 @@
       approveBtn.dataset.approved = String(next);
       if (next) {
         approveBtn.textContent = 'Approved · Tap to undo';
-        poSub.textContent = 'Manager sign-off recorded in the activity log and posted to supplier accounts.';
+        poSub.textContent = 'Manager sign-off saved in the activity log and posted to supplier accounts.';
       } else {
         approveBtn.textContent = 'Test manager sign-off';
-        poSub.textContent = 'Prepared by store staff. Waiting for manager approval before payment.';
+        poSub.textContent = 'Prepared by storekeeper. Waiting for manager sign-off before cash leaves.';
       }
     });
   }
 
   /* =========================================================
-     5. Interactive 9-Industry Selector (#solutions) — 100% Brief Verified
+     5. Interactive 9-Industry Daily Example Preview (#try-sector)
      ========================================================= */
   const INDUSTRIES = {
     sacco: {
-      winTitle: 'SACCO daily workflow',
-      badge: 'Sample flow',
-      headline: 'Manage members, savings, lending, teller operations, and financial oversight in one SACCO workspace.',
-      desc: 'Keep member profiles, savings products, fixed deposits, loan approvals, repayments, and daily teller cashbooks in one clear system with role-controlled permissions.',
-      chips: ['Members', 'Savings & fixed deposits', 'Teller sessions & cashbook', 'Loans, approvals & collections', 'Provisioning & reports', 'Member self-service'],
+      winTitle: 'SACCO daily example',
+      badge: 'Live books',
+      headline: 'No more missing passbook entries or end-of-day cash confusion.',
+      desc: 'Keep member savings, fixed deposits, loan approvals, repayments, and teller cashbooks in one calm workspace where each worker only touches what their role allows.',
       rows: [
-        ['1. Teller records member deposit', 'Till session updated and member receipt issued', 'Savings updated'],
-        ['2. Loan assessed and approved', 'Disbursement, schedule, and collections tracked', 'Role-checked'],
-        ['3. Cashbook and portfolio report', 'Arrears, provisioning, and accounts stay in sync', 'Management view'],
+        ['1. Member saves UGX 200,000', 'Teller records deposit and prints member receipt', 'Saved'],
+        ['2. Loan approved by manager', 'Repayment dates and overdue balances tracked', 'Checked'],
+        ['3. Closing time till check', 'Cash in drawer matches the SACCO ledger', 'Balanced'],
       ],
       orgType: 'SACCO',
       orgSize: '501–2,500 members',
       pkg: 'SACCO or MFI core',
-      btnText: 'Request a SACCO demo',
-      guideText: 'Open full SACCO page',
+      btnText: 'Book a SACCO demo',
+      guideText: 'See SACCO details',
       guideHref: '/solutions#sacco',
     },
-    mfi: {
-      winTitle: 'Microfinance credit workflow',
-      badge: 'Credit lifecycle',
-      headline: 'Run the credit lifecycle from application to collections while keeping portfolio risk visible.',
-      desc: 'Track borrowers, loan products, assessments, approvals, disbursements, collections, restructures, write-offs, and provisioning in one workspace.',
-      chips: ['Borrowers & products', 'Applications & approvals', 'Disbursement & servicing', 'Collections & risk', 'Restructures & write-offs', 'Provisioning & reports'],
-      rows: [
-        ['1. Borrower loan application', 'Product rules and repayment schedule prepared', 'Assessed'],
-        ['2. Approval and disbursement', 'Role-checked release posted to accounts', 'Disbursed'],
-        ['3. Collections and portfolio risk', 'Arrears, restructures, and provisioning visible', 'Tracked'],
-      ],
-      orgType: 'Microfinance (MFI)',
-      orgSize: 'Up to 500 members',
-      pkg: 'SACCO or MFI core',
-      btnText: 'Request a microfinance demo',
-      guideText: 'Open microfinance page',
-      guideHref: '/solutions#microfinance',
-    },
     school: {
-      winTitle: 'School fee & Vote Book workflow',
-      badge: 'School finance',
-      headline: 'Bring school operations and fee management into a connected finance workspace.',
-      desc: 'Organize students and parents by class, set fee structures, apply bursaries, issue invoices and receipts, follow up on unpaid balances, and manage Vote Book budgets.',
-      chips: ['Students, parents & classes', 'Fee structures & bursaries', 'Invoices, payments & receipts', 'Credit control & collections', 'Rentals & petty cash', 'Vote book'],
+      winTitle: 'School bursar example',
+      badge: 'Clear balances',
+      headline: 'Know which student cleared fees without flipping through receipt books.',
+      desc: 'Bill term fees by class, apply bursaries cleanly, issue numbered parent receipts, and keep petty cash and Vote Book spending crystal clear for school heads.',
       rows: [
-        ['1. Term fees billed by class', 'Bursaries applied to eligible student accounts', 'Invoiced'],
-        ['2. Fee payment received', 'Numbered receipt issued and balance updated', 'Receipted'],
-        ['3. Petty cash & Vote Book', 'Spending and collections visible to school heads', 'Balanced'],
+        ['1. Parent pays UGX 450,000 fees', 'Receipt printed and student balance drops right away', 'Receipted'],
+        ['2. Bursar checks P.5 class list', 'Unpaid fee balances shown clearly on one screen', 'Clear'],
+        ['3. Kitchen buys food from petty cash', 'Vote Book budget and school accounts updated', 'Balanced'],
       ],
       orgType: 'School',
       orgSize: '301–800 students',
       pkg: 'School finance',
-      btnText: 'Request a school demo',
-      guideText: 'Open full school page',
+      btnText: 'Book a school demo',
+      guideText: 'See school details',
       guideHref: '/solutions#school',
     },
-    hotel: {
-      winTitle: 'Hotel & lodge daily workflow',
-      badge: 'Hospitality',
-      headline: 'Connect guest service, food and beverage operations, billing, stock, and financial control.',
-      desc: 'Link front desk stays, hotel POS, kitchen operations, room service, guest payments, store inventory, and supplier purchases straight into your accounts.',
-      chips: ['Front desk & guests', 'Hotel POS & room service', 'Kitchen operations', 'Billing & payments', 'Inventory & purchases', 'Accounting'],
-      rows: [
-        ['1. Guest check-in & room service', 'Restaurant and kitchen orders added to guest bill', 'Folio active'],
-        ['2. Kitchen & bar stock used', 'Store inventory balances updated as orders move', 'Stock tracked'],
-        ['3. Guest payment & daily close', 'Receipts, purchases, and accounts reconciled', 'Management view'],
-      ],
-      orgType: 'Hotel & lodge',
-      orgSize: '11–50 people',
-      pkg: 'Hospitality operations',
-      btnText: 'Request a hospitality demo',
-      guideText: 'Open hospitality page',
-      guideHref: '/solutions#hotel',
-    },
     retail: {
-      winTitle: 'Retail & wholesale workflow',
-      badge: 'POS & stock',
-      headline: 'Sell faster, control stock, manage credit, and see daily performance in one retail system.',
-      desc: 'Scan barcodes at the counter, manage credit customers and payments, track stock movements and purchases, and read daily sales and accounting reports.',
-      chips: ['Retail POS & barcodes', 'Customers & credit invoices', 'Payments', 'Inventory & purchases', 'Credit-sales reporting', 'Accounting'],
+      winTitle: 'Hardware & wholesale example',
+      badge: 'Live stock',
+      headline: 'Every bag and carton out the door is remembered.',
+      desc: 'Ring fast counter sales, know what is left on the shelf at any hour, track credit customers, and see your real profit every evening.',
       rows: [
-        ['1. Counter sale or credit invoice', 'Barcodes scanned and receipt or invoice issued', 'Sale recorded'],
-        ['2. Stock & customer debt updated', 'Shelf balance reduced and credit aging tracked', 'Stock synced'],
-        ['3. Daily sales & cash summary', 'Payments, purchases, and ledger stay aligned', 'Management view'],
+        ['1. Sold 5 bags cement · UGX 175,000', 'Barcode scanned or tapped at the counter', 'Recorded'],
+        ['2. Shelf count updates right away', '42 bags left in the store, zero manual counting', 'Stock live'],
+        ['3. Evening cash & profit check', 'Sales, credit owed, and expenses added up for you', 'Profit clear'],
       ],
       orgType: 'Retail & wholesale',
       orgSize: '1–10 people',
       pkg: 'Sales and service',
-      btnText: 'Request a retail demo',
-      guideText: 'Open full retail page',
+      btnText: 'Book a shop demo',
+      guideText: 'See shop details',
       guideHref: '/solutions#retail',
     },
-    manufacturing: {
-      winTitle: 'Production & costing workflow',
-      badge: 'Traceability',
-      headline: 'Plan production, control materials, track work in progress, and understand product costs.',
-      desc: 'Follow raw materials from store inventory through bills of materials, work orders, job cards, and quality checks right into finished unit costs and financial statements.',
-      chips: ['Bills of materials', 'Work orders & job cards', 'Operations & quality', 'Production entries', 'Costing, WIP & price lists', 'Inventory & accounting'],
-      rows: [
-        ['1. Work order & materials issued', 'Bills of materials and job cards guide the batch', 'WIP started'],
-        ['2. Production & quality check', 'Output recorded and finished stock updated', 'Verified'],
-        ['3. Unit cost & financial report', 'Material and production costs flow into accounts', 'Costed'],
-      ],
-      orgType: 'Manufacturing',
-      orgSize: '51–200 people',
-      pkg: 'Production operations',
-      btnText: 'Request a manufacturing demo',
-      guideText: 'Open manufacturing page',
-      guideHref: '/solutions#manufacturing',
-    },
     clinic: {
-      winTitle: 'Clinic & pharmacy workflow',
+      winTitle: 'Clinic & pharmacy example',
       badge: 'Patient & stock',
-      headline: 'Connect patient service, clinical activity, billing, stock, and financial reporting.',
-      desc: 'Link patient registration, consultations, laboratory workflows, clinic and pharmacy POS, medicine stock, and supplier purchases to clean financial reports.',
-      chips: ['Clinic POS', 'Patients & consultations', 'Laboratory workflows', 'Inventory & purchases', 'Billing & accounting'],
+      headline: 'Never run out of essential medicine by surprise.',
+      desc: 'Connect patient visits, lab requests, and pharmacy counter sales so medicine stock and daily clinic money always match.',
       rows: [
-        ['1. Patient visit & lab request', 'Consultation and lab activity recorded cleanly', 'Visit logged'],
-        ['2. Pharmacy POS & billing', 'Medicine stock updated and patient bill settled', 'Stock deducted'],
-        ['3. Purchasing & clinic accounts', 'Supplier bills and daily revenue posted to ledger', 'Management view'],
+        ['1. Patient visit & lab test logged', 'Consultation and lab charges added cleanly', 'Logged'],
+        ['2. Dispensed 6 packs Panadol', 'Medicine shelf stock drops automatically', '34 left'],
+        ['3. End-of-day clinic summary', 'Daily cash, supplier bills, and revenue reconciled', 'Balanced'],
       ],
       orgType: 'Clinic & pharmacy',
       orgSize: '11–50 people',
       pkg: 'Sales and service',
-      btnText: 'Request a clinic demo',
-      guideText: 'Open clinic page',
+      btnText: 'Book a clinic demo',
+      guideText: 'See clinic details',
       guideHref: '/solutions#clinic',
     },
-    vsla: {
-      winTitle: 'VSLA group savings workflow',
-      badge: 'Group records',
-      headline: 'Support group savings and lending with clearer records, member visibility, and communications.',
-      desc: 'Keep group savings, wallet activity, selected lending controls, member updates, and clear summary reports organized in one place.',
-      chips: ['VSLA operations', 'Wallet', 'Savings & lending controls', 'Communications & mobile channel', 'Reporting'],
+    hotel: {
+      winTitle: 'Hotel & lodge example',
+      badge: 'Guest bills',
+      headline: 'Closing time, and no room meal or drink is forgotten.',
+      desc: 'Link front desk check-ins, restaurant and bar orders, kitchen stock, and guest payments straight into your daily books.',
       rows: [
-        ['1. Group meeting contributions', 'Member savings and wallet balances recorded', 'Saved'],
-        ['2. Selected lending controls', 'Group loans and repayments tracked clearly', 'Recorded'],
-        ['3. Member updates & reports', 'Summaries shared on enabled group channels', 'Visible'],
+        ['1. Room 12 orders dinner & drinks', 'Added straight onto the guest bill from the bar POS', 'On bill'],
+        ['2. Kitchen & bar stock deducted', 'Store balances update as orders leave the kitchen', 'Tracked'],
+        ['3. Guest checks out & pays', 'Front desk cash and daily accounts match cleanly', 'Balanced'],
+      ],
+      orgType: 'Hotel & lodge',
+      orgSize: '11–50 people',
+      pkg: 'Hospitality operations',
+      btnText: 'Book a hospitality demo',
+      guideText: 'See hospitality details',
+      guideHref: '/solutions#hotel',
+    },
+    mfi: {
+      winTitle: 'Microfinance example',
+      badge: 'Loan control',
+      headline: 'Spot late repayments early and keep your loan book healthy.',
+      desc: 'Follow every borrower from loan application and manager approval to release, collections, and portfolio reports.',
+      rows: [
+        ['1. Borrower applies for UGX 3M', 'Repayment schedule prepared with product rules', 'Assessed'],
+        ['2. Manager approves release', 'Disbursement posted straight to the loan ledger', 'Released'],
+        ['3. Weekly collections & arrears', 'Due dates, late borrowers, and risk visible fast', 'Tracked'],
+      ],
+      orgType: 'Microfinance (MFI)',
+      orgSize: 'Up to 500 members',
+      pkg: 'SACCO or MFI core',
+      btnText: 'Book a microfinance demo',
+      guideText: 'See microfinance details',
+      guideHref: '/solutions#microfinance',
+    },
+    manufacturing: {
+      winTitle: 'Factory & workshop example',
+      badge: 'Batch cost',
+      headline: 'Know what every batch truly costs you to produce.',
+      desc: 'Track raw materials from the store through work orders, job cards, and quality checks right into finished stock and unit costs.',
+      rows: [
+        ['1. Raw materials issued to floor', 'Batch formula and job card guide the workers', 'Started'],
+        ['2. Finished batch passes check', 'Completed goods added to warehouse stock', 'Verified'],
+        ['3. True unit cost calculated', 'Material and production costs flow into your books', 'Costed'],
+      ],
+      orgType: 'Manufacturing',
+      orgSize: '51–200 people',
+      pkg: 'Production operations',
+      btnText: 'Book a factory demo',
+      guideText: 'See factory details',
+      guideHref: '/solutions#manufacturing',
+    },
+    vsla: {
+      winTitle: 'VSLA group example',
+      badge: 'Group trust',
+      headline: 'Clear meeting records that every group member can trust.',
+      desc: 'Record weekly savings, wallet balances, and group loans cleanly so nobody argues over handwritten totals.',
+      rows: [
+        ['1. Weekly meeting savings collected', 'Every member contribution saved cleanly', 'Recorded'],
+        ['2. Short group loan issued', 'Loan balance and due date tracked clearly', 'Tracked'],
+        ['3. Simple meeting summary', 'Total box cash and member shares match', 'Clear'],
       ],
       orgType: 'VSLA group',
       orgSize: 'Up to 500 members',
       pkg: 'SACCO or MFI core',
-      btnText: 'Request a VSLA demo',
-      guideText: 'Open VSLA page',
+      btnText: 'Book a VSLA demo',
+      guideText: 'See VSLA details',
       guideHref: '/solutions#vsla',
     },
     practice: {
-      winTitle: 'Accounting practice workspace',
-      badge: 'Client delivery',
-      headline: 'Give an accounting practice a structured workspace for client delivery, quality, and profitability.',
-      desc: 'Manage client workspaces, engagements, documents, document requests, tasks, reconciliations, annual accounts, staff time, expenses, and client billing.',
-      chips: ['Client workspace & portal', 'Engagements & tasks', 'Documents & requests', 'Reconciliation & annual accounts', 'Time, expenses & billing'],
+      winTitle: 'Accounting firm example',
+      badge: 'Client books',
+      headline: 'Keep every client workspace, task, and bill neatly separated.',
+      desc: 'Manage multiple client books, missing document checklists, bank reconciliations, annual accounts, and firm billing from one login.',
       rows: [
-        ['1. Client engagement & requests', 'Tasks and missing documents tracked in portal', 'Organized'],
-        ['2. Reconciliation & accounts', 'Books reviewed and annual accounts prepared', 'Reviewed'],
-        ['3. Time, expenses & billing', 'Practice effort connected to client invoicing', 'Billed'],
+        ['1. Client checklist & tasks set', 'Missing receipts and review items tracked clearly', 'Organized'],
+        ['2. Bank reconciliation & accounts', 'Client books reviewed and annual accounts prepared', 'Reviewed'],
+        ['3. Staff time & firm invoice', 'Hours and expenses turned into a clean client bill', 'Billed'],
       ],
       orgType: 'Accounting practice',
       orgSize: '11–50 people',
       pkg: 'Client & multi-organization',
-      btnText: 'Request a practice demo',
-      guideText: 'Open practice page',
+      btnText: 'Book a firm demo',
+      guideText: 'See firm details',
       guideHref: '/solutions#practice',
     },
   };
@@ -798,7 +809,6 @@
       const v = (form.elements.namedItem(k)?.value || '').trim();
       if (v) filled += 1;
     });
-    // Endowed progress baseline starts at 25% and reaches 100% smoothly via compositor-only scaleX
     const pct = Math.min(100, Math.round(25 + (filled / watched.length) * 75));
     progressFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
     progressPct.textContent = `${pct}% ready`;
@@ -820,6 +830,15 @@
     updateFormProgress();
   }
 
+  function buildBookHref({ orgType = '', orgSize = '', pkg = '' }) {
+    const q = new URLSearchParams();
+    if (orgType) q.set('org', orgType);
+    if (orgSize) q.set('size', orgSize);
+    if (pkg) q.set('pkg', pkg);
+    const s = q.toString();
+    return s ? `/book?${s}` : '/book';
+  }
+
   let indSwapTimer = null;
 
   function activateIndustry(key, { scroll = false, userInitiated = false, immediate = false } = {}) {
@@ -839,7 +858,6 @@
       const rowsEl = document.getElementById('ind-rows');
       const headEl = document.getElementById('ind-headline');
       const descEl = document.getElementById('ind-desc');
-      const chipsEl = document.getElementById('ind-chips');
       const demoBtn = document.getElementById('ind-demo-btn');
       const guideLink = document.getElementById('ind-guide-link');
 
@@ -861,11 +879,9 @@
           )
           .join('');
       }
-      if (chipsEl) {
-        chipsEl.innerHTML = item.chips.map((c) => `<span class="ind-mod-chip">${escHtml(c)}</span>`).join('');
-      }
       if (demoBtn) {
         demoBtn.textContent = item.btnText;
+        demoBtn.href = buildBookHref(item);
         demoBtn.dataset.orgType = item.orgType;
         demoBtn.dataset.orgSize = item.orgSize;
         demoBtn.dataset.package = item.pkg;
@@ -897,7 +913,7 @@
     }
 
     if (scroll) {
-      document.getElementById('solutions')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      document.getElementById('try-sector')?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
   }
 
@@ -930,7 +946,7 @@
     });
   });
 
-  // Restore remembered industry if visitor navigated across subpages
+  // Restore remembered industry across pages (including prefilling /book)
   try {
     const savedInd = sessionStorage.getItem('boat_selected_industry');
     if (savedInd && INDUSTRIES[savedInd]) {
@@ -951,11 +967,6 @@
         orgType: el.dataset.orgType || '',
         pkg: el.dataset.package || '',
       });
-      if (el.getAttribute('href') === '#book') {
-        setTimeout(() => {
-          document.getElementById('f-name')?.focus({ preventScroll: true });
-        }, 350);
-      }
     });
   });
 
@@ -987,12 +998,13 @@
   }
 
   /* =========================================================
-     7. Searchable Modules Directory (/modules)
+     7. CMS Feature Sync & Searchable Modules Directory (/modules)
      ========================================================= */
   const modSearch = document.getElementById('mod-search');
   const modFilterBtns = document.querySelectorAll('[data-mod-cat]');
-  const modCards = Array.from(document.querySelectorAll('#mod-dir-grid .mod-card'));
+  const modGrid = document.getElementById('mod-dir-grid');
   const modEmpty = document.getElementById('mod-dir-empty');
+  let modCards = Array.from(document.querySelectorAll('#mod-dir-grid .mod-card'));
   let activeModCat = 'all';
 
   function filterModules() {
@@ -1025,6 +1037,52 @@
       trackEvent('module_category_filter', { category: activeModCat });
     });
   });
+
+  // Live CMS sync: reveal/hide gated features across all pages and update /modules cards
+  fetch('/api/cms')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((cms) => {
+      if (!cms || !cms.ok) return;
+      const flags = cms.flags || {};
+
+      document.querySelectorAll('[data-cms-feature]').forEach((el) => {
+        const key = el.getAttribute('data-cms-feature');
+        el.hidden = !flags[key];
+      });
+
+      if (modGrid && Array.isArray(cms.features)) {
+        const hasCompliance = cms.features.some((f) =>
+          String(f.category || '').split(/\s+/).includes('compliance')
+        );
+        const compPill = document.querySelector('[data-cms-cat-pill="compliance"]');
+        if (compPill) compPill.hidden = !hasCompliance;
+
+        if (modSearch) {
+          modSearch.placeholder = flags['compliance-efris']
+            ? 'Search e.g. EFRIS, teller, school fees, stock, payroll...'
+            : 'Search e.g. teller, school fees, stock, barcode, payroll...';
+        }
+
+        modGrid.innerHTML = cms.features
+          .map((f) => {
+            const href = buildBookHref({ orgType: f.ctaOrg || '', pkg: f.ctaPkg || '' });
+            return `
+            <article class="mod-card" data-feature-id="${escHtml(f.id)}" data-cat="${escHtml(f.category || 'operations')}" data-keywords="${escHtml(f.keywords || '')}">
+              <span class="pill-tag" style="align-self:flex-start">${escHtml(f.badge || 'Module')}</span>
+              <h2 class="mod-title">${escHtml(f.title)}</h2>
+              <p>${escHtml(f.summary)}</p>
+              <a class="mod-meta" href="${escHtml(href)}" style="text-decoration:underline">Include in demo</a>
+            </article>`;
+          })
+          .join('');
+
+        modCards = Array.from(modGrid.querySelectorAll('.mod-card'));
+        filterModules();
+      }
+    })
+    .catch(() => {
+      /* Static HTML already defaults to EFRIS and Communications safely hidden */
+    });
 
   /* =========================================================
      8. Smooth Interruptible Live-Height FAQ Accordion
@@ -1320,7 +1378,7 @@
         }
       } finally {
         if (submitBtn) submitBtn.disabled = false;
-        if (submitLabel) submitLabel.textContent = 'Request a BOAT demo';
+        if (submitLabel) submitLabel.textContent = 'Book my free BOAT demo';
       }
     });
   }

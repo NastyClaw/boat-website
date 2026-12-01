@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="28" fill="#0F172A"/>
+  <circle cx="520" cy="90" r="140" fill="#10B981" fill-opacity="0.08"/>
+  <circle cx="130" cy="330" r="120" fill="#38BDF8" fill-opacity="0.08"/>
+
+  <!-- Left Input Cards: Counter Sale, Stock Carton, Fee/Savings Slip -->
+  <!-- 1. Counter Receipt Card -->
+  <rect x="44" y="54" width="176" height="84" rx="16" fill="#162236" stroke="#334155" stroke-width="1.5"/>
+  <rect x="62" y="72" width="40" height="48" rx="8" fill="#10B981" fill-opacity="0.18"/>
+  <path d="M74 84H90M74 94H90M74 104H84" stroke="#6EE7B7" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="114" y="76" width="84" height="10" rx="5" fill="#F8FAFC"/>
+  <rect x="114" y="94" width="62" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="114" y="108" width="46" height="8" rx="4" fill="#10B981"/>
+
+  <!-- 2. Stock Carton & Barcode Card -->
+  <rect x="44" y="168" width="176" height="84" rx="16" fill="#162236" stroke="#334155" stroke-width="1.5"/>
+  <rect x="62" y="186" width="40" height="48" rx="8" fill="#38BDF8" fill-opacity="0.18"/>
+  <path d="M71 198V222M77 198V222M82 198V222M88 198V222M93 198V222" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+  <rect x="114" y="190" width="76" height="10" rx="5" fill="#F8FAFC"/>
+  <rect x="114" y="208" width="88" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="114" y="222" width="52" height="8" rx="4" fill="#38BDF8"/>
+
+  <!-- 3. Savings / Fee Passbook Card -->
+  <rect x="44" y="282" width="176" height="84" rx="16" fill="#162236" stroke="#334155" stroke-width="1.5"/>
+  <rect x="62" y="300" width="40" height="48" rx="8" fill="#6EE7B7" fill-opacity="0.18"/>
+  <rect x="71" y="310" width="22" height="28" rx="4" stroke="#6EE7B7" stroke-width="2.2"/>
+  <path d="M76 320H88" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+  <rect x="114" y="304" width="82" height="10" rx="5" fill="#F8FAFC"/>
+  <rect x="114" y="322" width="68" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="114" y="336" width="56" height="8" rx="4" fill="#6EE7B7"/>
+
+  <!-- Connecting Flow Paths -->
+  <path d="M220 96C275 96 275 210 330 210" stroke="#10B981" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <path d="M220 210H330" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <path d="M220 324C275 324 275 210 330 210" stroke="#6EE7B7" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="330" cy="210" r="8" fill="#10B981"/>
+
+  <!-- Right Output Card: Clean Live Books & Profit -->
+  <rect x="342" y="72" width="254" height="276" rx="22" fill="#FFFFFF"/>
+  <rect x="366" y="96" width="112" height="12" rx="6" fill="#0F172A"/>
+  <rect x="526" y="92" width="46" height="22" rx="11" fill="#D1FAE5"/>
+  <path d="M542 103.5L547 108.5L557 98" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bar chart inside white card -->
+  <rect x="366" y="132" width="206" height="104" rx="14" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <rect x="390" y="192" width="22" height="28" rx="5" fill="#CBD5E1"/>
+  <rect x="428" y="176" width="22" height="44" rx="5" fill="#94A3B8"/>
+  <rect x="466" y="160" width="22" height="60" rx="5" fill="#38BDF8"/>
+  <rect x="504" y="146" width="22" height="74" rx="5" fill="#10B981"/>
+  <rect x="536" y="152" width="14" height="14" rx="7" fill="#6EE7B7"/>
+
+  <!-- Balanced summary rows -->
+  <rect x="366" y="254" width="206" height="32" rx="9" fill="#ECFDF5"/>
+  <rect x="380" y="266" width="90" height="8" rx="4" fill="#065F46"/>
+  <rect x="512" y="265" width="46" height="10" rx="5" fill="#10B981"/>
+
+  <rect x="366" y="296" width="206" height="32" rx="9" fill="#F1F5F9"/>
+  <rect x="380" y="308" width="102" height="8" rx="4" fill="#334155"/>
+  <rect x="518" y="307" width="40" height="10" rx="5" fill="#0F172A"/>
+</svg>

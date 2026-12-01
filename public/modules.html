@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>BOAT Modules Directory | Operations, Finance, Compliance, People &amp; Connectivity</title>
-  <meta name="description" content="Searchable directory of supported BOAT modules grouped into operations, finance, compliance, people, and connectivity.">
+  <title>BOAT Modules | Search Available Tools &amp; Workflows</title>
+  <meta name="description" content="Browse active BOAT modules for daily operations, money, stock, staff roles, and data imports. Turn on only what you need.">
   <meta name="theme-color" content="#020617">
   <link rel="icon" type="image/svg+xml" href="/assets/boat-logo-square.svg">
   <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,11 +26,11 @@
       </a>
 
       <nav class="primary-nav" aria-label="Primary">
-        <a class="nav-link" href="/#platform">Platform</a>
+        <a class="nav-link" href="/platform">Platform</a>
         <a class="nav-link" href="/solutions">Solutions</a>
         <a class="nav-link" href="/modules" aria-current="page">Modules</a>
+        <a class="nav-link" href="/packages">Packages</a>
         <a class="nav-link" href="/resources">Resources</a>
-        <a class="nav-link" href="/#packages">Packages</a>
       </nav>
 
       <div class="header-actions">
@@ -40,7 +40,7 @@
             <path d="M6 14L14 6M14 6H7.5M14 6V12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a class="btn btn-emerald btn-sm" href="/#book">Request a demo</a>
+        <a class="btn btn-emerald btn-sm" href="/book">Book a demo</a>
         <button class="menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path id="menu-icon-path" d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -52,15 +52,16 @@
 
     <div class="mobile-drawer" id="mobile-drawer" data-open="false" hidden>
       <nav class="mobile-drawer-links" aria-label="Mobile navigation">
-        <a href="/">Homepage</a>
-        <a href="/solutions">Industry solutions</a>
-        <a href="/modules">Searchable modules</a>
-        <a href="/resources">Resources &amp; rollout guide</a>
-        <a href="/#packages">Workflow packages</a>
+        <a href="/">Home</a>
+        <a href="/platform">How BOAT works</a>
+        <a href="/solutions">Solutions by industry</a>
+        <a href="/modules">Modules</a>
+        <a href="/packages">Starting packages</a>
+        <a href="/resources">Setup &amp; guides</a>
       </nav>
       <div class="mobile-drawer-actions">
         <a class="btn btn-ghost-navy btn-sm js-app-link" href="https://boat-frontend.vercel.app/?page=dashboard" target="_blank" rel="noopener noreferrer">Sign in</a>
-        <a class="btn btn-emerald btn-sm" href="/#book">Request a demo</a>
+        <a class="btn btn-emerald btn-sm" href="/book">Book a demo</a>
       </div>
     </div>
   </header>
@@ -68,9 +69,9 @@
   <main id="main">
     <section class="subpage-hero">
       <div class="wrap">
-        <h1>Searchable BOAT module directory</h1>
+        <h1>Turn on what you need. Leave out what you do not.</h1>
         <p>
-          Browse supported BOAT modules grouped by what they help you achieve: run operations, manage money, control stock, support people, meet compliance needs, and connect systems.
+          Search active BOAT modules below. Every module shares the same books underneath, so you can start simple today and add more as your team grows.
         </p>
       </div>
     </section>
@@ -88,108 +89,94 @@
               class="dir-search-input"
               id="mod-search"
               type="search"
-              placeholder="Search e.g. EFRIS, teller, Vote Book, barcode, BOM, payroll..."
+              placeholder="Search e.g. teller, school fees, stock, barcode, payroll..."
             >
           </div>
 
-          <div class="dir-filters" role="group" aria-label="Filter modules by group">
-            <button class="dir-filter-btn" type="button" data-mod-cat="all" aria-pressed="true">All groups</button>
+          <div class="dir-filters" id="mod-dir-filters" role="group" aria-label="Filter modules by group">
+            <button class="dir-filter-btn" type="button" data-mod-cat="all" aria-pressed="true">All</button>
             <button class="dir-filter-btn" type="button" data-mod-cat="operations" aria-pressed="false">Operations</button>
-            <button class="dir-filter-btn" type="button" data-mod-cat="finance" aria-pressed="false">Finance</button>
-            <button class="dir-filter-btn" type="button" data-mod-cat="compliance" aria-pressed="false">Compliance</button>
-            <button class="dir-filter-btn" type="button" data-mod-cat="people" aria-pressed="false">People</button>
-            <button class="dir-filter-btn" type="button" data-mod-cat="connectivity" aria-pressed="false">Connectivity</button>
+            <button class="dir-filter-btn" type="button" data-mod-cat="finance" aria-pressed="false">Money &amp; books</button>
+            <button class="dir-filter-btn" type="button" data-mod-cat="people" aria-pressed="false">Staff &amp; payroll</button>
+            <button class="dir-filter-btn" type="button" data-mod-cat="connectivity" aria-pressed="false">Imports &amp; branches</button>
+            <button class="dir-filter-btn" type="button" data-mod-cat="compliance" aria-pressed="false" data-cms-cat-pill="compliance" hidden>Compliance</button>
           </div>
         </div>
 
         <div class="modules-grid" id="mod-dir-grid">
-          <article class="mod-card" data-cat="finance" data-keywords="accounting chart of accounts journal entries general ledger bank reconciliation trial balance income statement balance sheet cash flow account ledgers budgeting">
+          <article class="mod-card" data-feature-id="accounting" data-cat="finance" data-keywords="accounting chart of accounts journal entries general ledger bank reconciliation trial balance income statement balance sheet cash flow profit loss budgeting">
             <span class="pill-tag" style="align-self:flex-start">Manage money</span>
-            <h2 class="mod-title">Accounting &amp; financial reporting</h2>
-            <p>Chart of accounts, journal entries, general ledger, bank reconciliation, trial balance, income statement, balance sheet, cash flow, account ledgers, budgeting, and financial reporting.</p>
-            <a class="mod-meta" href="/?pkg=Finance+foundation#book" style="text-decoration:underline">Include in demo</a>
+            <h2 class="mod-title">Books, cash &amp; profit reports</h2>
+            <p>Keep clean daily books without doing the maths by hand. Track money in, money out, bank balances, budgets, profit and loss, and balance sheets.</p>
+            <a class="mod-meta" href="/book?pkg=Finance+foundation" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="finance operations" data-keywords="purchases expenses supplier workflows procurement buying">
-            <span class="pill-tag" style="align-self:flex-start">Manage money</span>
-            <h2 class="mod-title">Purchases &amp; expenses</h2>
-            <p>Purchasing, daily expense capture, supplier-facing financial workflows, and buying linked directly to inventory.</p>
-            <a class="mod-meta" href="/?pkg=Finance+foundation#book" style="text-decoration:underline">Include in demo</a>
+          <article class="mod-card" data-feature-id="purchases-expenses" data-cat="finance operations" data-keywords="purchases expenses supplier bills buying procurement">
+            <span class="pill-tag" style="align-self:flex-start">Control spending</span>
+            <h2 class="mod-title">Purchases &amp; daily expenses</h2>
+            <p>Record supplier bills and daily shop or office spending. Buying stock updates both your store shelves and your supplier balances.</p>
+            <a class="mod-meta" href="/book?pkg=Finance+foundation" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="operations" data-keywords="inventory stock balances adjustments barcodes store requisitions scheduled consumption">
+          <article class="mod-card" data-feature-id="inventory-stock" data-cat="operations" data-keywords="inventory stock balances adjustments barcodes store requisitions shelves">
             <span class="pill-tag" style="align-self:flex-start">Control stock</span>
-            <h2 class="mod-title">Inventory &amp; stock control</h2>
-            <p>Stock balances, count adjustments, barcodes, store requisitions, scheduled consumption, and clear stock visibility across applicable industries.</p>
-            <a class="mod-meta" href="/?pkg=Sales+and+service#book" style="text-decoration:underline">Include in demo</a>
+            <h2 class="mod-title">Stock &amp; store control</h2>
+            <p>Know what is left on the shelf at any hour. Scan barcodes, approve store requests, and adjust stock counts with a clear record.</p>
+            <a class="mod-meta" href="/book?pkg=Sales+and+service" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="operations finance" data-keywords="sacco microfinance vsla members borrowers savings fixed deposits teller sessions cashbook loans approvals disbursement collections provisioning restructures write-offs">
+          <article class="mod-card" data-feature-id="sacco-mfi" data-cat="operations finance" data-keywords="sacco microfinance vsla members borrowers savings fixed deposits teller till cashbook loans approvals disbursement collections arrears">
             <span class="pill-tag" style="align-self:flex-start">Run operations</span>
-            <h2 class="mod-title">SACCO, microfinance &amp; VSLA workflows</h2>
-            <p>Member and borrower records, savings accounts, fixed deposits, teller till sessions, cashbook, loan approvals, disbursement, collections, restructures, write-offs, and provisioning.</p>
-            <a class="mod-meta" href="/?org=SACCO&amp;pkg=SACCO+or+MFI+core#book" style="text-decoration:underline">Include in demo</a>
+            <h2 class="mod-title">SACCO, MFI &amp; VSLA savings and loans</h2>
+            <p>Manage member accounts, savings, fixed deposits, daily teller till cash, loan approvals, repayments, and overdue follow-ups in one place.</p>
+            <a class="mod-meta" href="/book?org=SACCO&amp;pkg=SACCO+or+MFI+core" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="operations finance" data-keywords="school students parents classes fee structures bursaries invoices payments receipts credit control collections rentals petty cash vote book">
+          <article class="mod-card" data-feature-id="school-finance" data-cat="operations finance" data-keywords="school students parents classes fee structures bursaries invoices payments receipts balances petty cash vote book">
             <span class="pill-tag" style="align-self:flex-start">Run operations</span>
-            <h2 class="mod-title">School fee &amp; Vote Book workflows</h2>
-            <p>Students, parents, classes, fee structures, bursaries, invoices, payments, receipts, credit control, collections, rentals, petty cash, and Vote Book finance operations.</p>
-            <a class="mod-meta" href="/?org=School&amp;pkg=School+finance#book" style="text-decoration:underline">Include in demo</a>
+            <h2 class="mod-title">School fees &amp; Vote Book</h2>
+            <p>Bill term fees by class, apply bursaries, print parent receipts, see unpaid fee balances fast, and track petty cash and Vote Book spending.</p>
+            <a class="mod-meta" href="/book?org=School&amp;pkg=School+finance" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="operations" data-keywords="pos retail credit sales hotel front desk guests kitchen room service clinic patients consultations laboratory">
+          <article class="mod-card" data-feature-id="pos-hospitality-clinic" data-cat="operations" data-keywords="pos retail wholesale credit sales hotel front desk guests kitchen room service clinic pharmacy patients consultations lab">
             <span class="pill-tag" style="align-self:flex-start">Run operations</span>
-            <h2 class="mod-title">Retail POS, hospitality &amp; clinic workflows</h2>
-            <p>Retail POS and credit invoices, hotel front desk, guest billing, kitchen operations, room service, patient records, consultations, and laboratory workflows.</p>
-            <a class="mod-meta" href="/?pkg=Sales+and+service#book" style="text-decoration:underline">Include in demo</a>
+            <h2 class="mod-title">Shop POS, hotel &amp; clinic billing</h2>
+            <p>Ring counter sales fast, track credit customers, manage hotel check-ins and kitchen orders, or connect clinic visits and pharmacy stock to billing.</p>
+            <a class="mod-meta" href="/book?org=Retail+%26+wholesale&amp;pkg=Sales+and+service" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="operations" data-keywords="manufacturing bills of materials bom work orders operations job cards quality production entries costing wip price lists">
+          <article class="mod-card" data-feature-id="manufacturing" data-cat="operations" data-keywords="manufacturing factory bills of materials bom work orders job cards quality production costing wip price lists">
             <span class="pill-tag" style="align-self:flex-start">Run operations</span>
-            <h2 class="mod-title">Manufacturing, BOMs &amp; WIP costing</h2>
-            <p>Bills of materials, work orders, shop-floor operations, job cards, quality controls, production entries, product costing, WIP reporting, and price lists.</p>
-            <a class="mod-meta" href="/?org=Manufacturing&amp;pkg=Production+operations#book" style="text-decoration:underline">Include in demo</a>
+            <h2 class="mod-title">Production &amp; factory costs</h2>
+            <p>Follow raw materials from the store through work orders, job cards, and quality checks so you know the true cost of every batch.</p>
+            <a class="mod-meta" href="/book?org=Manufacturing&amp;pkg=Production+operations" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="finance" data-keywords="cash control float reconciliation wallet treasury controls fixed assets management finance">
-            <span class="pill-tag" style="align-self:flex-start">Manage money</span>
-            <h2 class="mod-title">Cash control, treasury &amp; fixed assets</h2>
-            <p>Cash and float reconciliation, wallet capability, treasury controls, fixed assets, and management finance tools.</p>
-            <a class="mod-meta" href="/?pkg=Finance+foundation#book" style="text-decoration:underline">Include in demo</a>
+          <article class="mod-card" data-feature-id="cash-treasury" data-cat="finance" data-keywords="cash control till reconciliation treasury fixed assets">
+            <span class="pill-tag" style="align-self:flex-start">Protect cash</span>
+            <h2 class="mod-title">Cash control &amp; company assets</h2>
+            <p>Balance daily till cash without end-of-day panic, and keep track of petty cash, treasury funds, and fixed assets.</p>
+            <a class="mod-meta" href="/book?pkg=Finance+foundation" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="people" data-keywords="payroll staff administration role-based access boat academy training">
-            <span class="pill-tag" style="align-self:flex-start">People</span>
-            <h2 class="mod-title">Payroll, staff &amp; BOAT Academy</h2>
-            <p>Payroll capability, staff administration, role-based access for every worker, and guided BOAT Academy training support.</p>
-            <a class="mod-meta" href="/?pkg=Finance+foundation#book" style="text-decoration:underline">Include in demo</a>
+          <article class="mod-card" data-feature-id="payroll-staff" data-cat="people" data-keywords="payroll staff permissions pin login roles boat academy training">
+            <span class="pill-tag" style="align-self:flex-start">Support people</span>
+            <h2 class="mod-title">Staff roles, payroll &amp; training</h2>
+            <p>Give each worker a simple PIN and only the screens their job needs. Run staff payroll and train new hires step by step with BOAT Academy.</p>
+            <a class="mod-meta" href="/book?pkg=Finance+foundation" style="text-decoration:underline">Include in demo</a>
           </article>
 
-          <article class="mod-card" data-cat="compliance" data-keywords="efris settings product tax mapping fiscal rules receipts offline recovery adjustments validation accounting reconciliation">
-            <span class="pill-tag" style="align-self:flex-start">Meet compliance</span>
-            <h2 class="mod-title">Compliance &amp; EFRIS workflows</h2>
-            <p>Configurable EFRIS settings, product and tax mapping, fiscal rules and receipts, offline recovery, adjustments, validation, and accounting reconciliation.</p>
-            <a class="mod-meta" href="/?pkg=Finance+foundation#book" style="text-decoration:underline">Include in demo</a>
-          </article>
-
-          <article class="mod-card" data-cat="people connectivity" data-keywords="communications hub self-service customer member channels statements reminders notifications client portal">
-            <span class="pill-tag" style="align-self:flex-start">Serve members &amp; customers</span>
-            <h2 class="mod-title">Communications &amp; self-service channels</h2>
-            <p>Communications hub, statements, reminders, notifications, and customer, member, or client access subject to enabled channels.</p>
-            <a class="mod-meta" href="/#book" style="text-decoration:underline">Include in demo</a>
-          </article>
-
-          <article class="mod-card" data-cat="connectivity" data-keywords="boat connect api clients webhooks csv excel import google sheets mapping bank feed mobile money accounting endpoints multi-organization subscriptions marketplace agent hub control centre">
-            <span class="pill-tag" style="align-self:flex-start">Connect systems</span>
-            <h2 class="mod-title">BOAT Connect &amp; platform administration</h2>
-            <p>API clients, webhooks, CSV and Excel imports, Google Sheets mapping, external accounting endpoints, bank-feed and mobile-money connector designs, multi-organization controls, subscriptions, marketplace, agent hub, and Control Centre.</p>
-            <a class="mod-meta" href="/?pkg=Client+%26+multi-organization#book" style="text-decoration:underline">Include in demo</a>
+          <article class="mod-card" data-feature-id="integrations-admin" data-cat="connectivity" data-keywords="csv excel import multi-organization branches accounting practice client workspace permissions">
+            <span class="pill-tag" style="align-self:flex-start">Manage branches</span>
+            <h2 class="mod-title">Excel imports &amp; multi-branch workspaces</h2>
+            <p>Import existing lists from Excel or CSV, and oversee several branches or accounting clients separately from one login.</p>
+            <a class="mod-meta" href="/book?pkg=Client+%26+multi-organization" style="text-decoration:underline">Include in demo</a>
           </article>
         </div>
 
         <div class="dir-empty" id="mod-dir-empty" hidden>
-          <p>No modules matched that search. Try <strong>SACCO</strong>, <strong>EFRIS</strong>, <strong>Vote Book</strong>, <strong>POS</strong>, or <strong>BOM</strong>, or <a href="/#book" style="text-decoration:underline; font-weight:700">ask our team directly</a>.</p>
+          <p>No modules matched that search. Try <strong>SACCO</strong>, <strong>school</strong>, <strong>POS</strong>, <strong>stock</strong>, or <strong>payroll</strong>, or <a href="/book" style="text-decoration:underline; font-weight:700">ask our team directly</a>.</p>
         </div>
       </div>
     </section>
@@ -197,11 +184,11 @@
     <div class="closing-cta-wrap" style="padding-top:var(--section)">
       <div class="wrap">
         <section class="closing-card">
-          <h2>Start with what you need. Add modules in phases.</h2>
-          <p>We confirm your exact module setup, roles, and integration scope during discovery.</p>
+          <h2>Start small today. Add modules when you grow.</h2>
+          <p>Book a free demo and we will help you pick the lightest setup that solves your main problem.</p>
           <div class="closing-actions">
-            <a class="btn btn-emerald" href="/#book">Request a BOAT demo</a>
-            <a class="btn btn-ghost-navy" href="/solutions">Explore industry solutions</a>
+            <a class="btn btn-emerald" href="/book">Book a free demo</a>
+            <a class="btn btn-ghost-navy" href="/packages">View starting packages</a>
           </div>
         </section>
       </div>
@@ -212,7 +199,7 @@
     <div class="wrap">
       <div class="footer-bottom is-compact">
         <p>&copy; <span id="footer-year">2026</span> Business Operations Automation Technologies (BOAT). Uganda.</p>
-        <p><a href="/">Homepage</a> · <a href="/solutions">Solutions</a> · <a href="/resources">Resources</a> · <a class="js-app-link" href="https://boat-frontend.vercel.app/?page=dashboard" target="_blank" rel="noopener noreferrer">Sign in to BOAT app</a></p>
+        <p><a href="/">Home</a> · <a href="/platform">Platform</a> · <a href="/solutions">Solutions</a> · <a href="/packages">Packages</a> · <a href="/book">Book a demo</a></p>
       </div>
     </div>
   </footer>

@@ -81,7 +81,7 @@
   /* Layout & Type */
   --wrap: 1120px;
   --wrap-narrow: 860px;
-  --section: clamp(72px, 9vw, 118px);
+  --section: clamp(82px, 10vw, 132px);
   --font: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Motion (Apple Design Engineering curves) */
@@ -2620,6 +2620,323 @@ h3,
   }
 }
 
+/* ==========================================================================
+   Decongested Landing Page: Pain-vs-Relief Contrast & 3-Step Setup
+   ========================================================================== */
+.contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+  align-items: stretch;
+}
+
+.contrast-card {
+  border-radius: var(--r-xl);
+  padding: clamp(26px, 3.8vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contrast-card.is-before {
+  background: var(--slate-100);
+  border: 1px solid var(--line-strong);
+}
+
+.contrast-card.is-after {
+  background: var(--mist-50);
+  border: 1.5px solid var(--emerald-500);
+  box-shadow: var(--shadow-card);
+}
+
+.contrast-label {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.contrast-card.is-before .contrast-label {
+  background: #E2E8F0;
+  color: var(--muted);
+}
+
+.contrast-card.is-after .contrast-label {
+  background: var(--emerald-500);
+  color: var(--navy-950);
+}
+
+.contrast-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.contrast-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1rem;
+  line-height: 1.52;
+  color: var(--ink-2);
+}
+
+.contrast-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.contrast-card.is-before .contrast-dot {
+  background: #E2E8F0;
+  color: var(--subtle);
+}
+
+.contrast-card.is-after .contrast-dot {
+  background: var(--up-bg);
+  color: var(--up);
+}
+
+.step-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+}
+
+.graphic-frame {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: var(--navy-900);
+  border: 1px solid var(--line-navy);
+  box-shadow: var(--shadow-float);
+}
+
+.graphic-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.safety-strip {
+  margin-top: clamp(44px, 6vw, 68px);
+  background: var(--navy-900);
+  color: var(--on-navy);
+  border-radius: var(--r-xl);
+  padding: clamp(26px, 4vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid var(--line-navy);
+}
+
+.safety-strip h3 {
+  color: var(--on-navy);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+}
+
+.safety-strip p {
+  margin-top: 6px;
+  color: var(--on-navy-muted);
+  max-width: 58ch;
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   /manage Stealth Feature CMS Dashboard
+   ========================================================================== */
+.cms-shell {
+  min-height: 100dvh;
+  background: var(--slate-50);
+  padding-bottom: 72px;
+}
+
+.cms-login-wrap {
+  min-height: calc(100dvh - 80px);
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+}
+
+.cms-login-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--white);
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-float);
+}
+
+.cms-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 28px 0 20px;
+}
+
+.cms-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cms-panel {
+  background: var(--white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xl);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--shadow-sm);
+}
+
+.cms-feature-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.cms-item {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  background: var(--white);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.cms-item[data-enabled="false"] {
+  background: var(--slate-50);
+  border-style: dashed;
+}
+
+.cms-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cms-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.cms-status-pill.is-on {
+  background: var(--up-bg);
+  color: var(--up);
+}
+
+.cms-status-pill.is-off {
+  background: #E2E8F0;
+  color: var(--muted);
+}
+
+.cms-item h3 {
+  font-size: 1.04rem;
+}
+
+.cms-item p {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cms-item-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Apple-grade iOS Toggle Switch */
+.cms-switch {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  border-radius: var(--pill);
+  background: #CBD5E1;
+  border: none;
+  cursor: pointer;
+  padding: 3px;
+  transition: background-color 180ms var(--ease-out), transform 100ms var(--ease-press);
+}
+
+.cms-switch:active {
+  transform: scale(0.95);
+}
+
+.cms-switch[aria-checked="true"] {
+  background: var(--emerald-500);
+}
+
+.cms-switch-thumb {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
+  transform: translate3d(0, 0, 0);
+  transition: transform 200ms var(--ease-out);
+}
+
+.cms-switch[aria-checked="true"] .cms-switch-thumb {
+  transform: translate3d(20px, 0, 0);
+}
+
+.cms-link-btn {
+  background: none;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--emerald-700);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 2px 4px;
+}
+
+.cms-sql-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--navy-950);
+  color: var(--on-navy);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  max-height: 210px;
+  overflow: auto;
+  white-space: pre;
+}
+
 @media (max-width: 1024px) {
   .proof-trio,
   .modules-grid,
@@ -2639,6 +2956,9 @@ h3,
     display: inline-flex;
   }
   .hero-split,
+  .contrast-grid,
+  .step-showcase,
+  .cms-grid,
   .backbone-grid,
   .login-preview-row,
   .industry-stage,
@@ -2675,5 +2995,14 @@ h3,
   .operator-float-badge {
     position: static;
     margin: 12px;
+  }
+  .cms-item {
+    flex-direction: column;
+  }
+  .cms-item-controls {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
   }
 }
